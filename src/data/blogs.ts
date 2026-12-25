@@ -40,7 +40,7 @@ export interface BlogArticle {
 export const blogs: BlogArticle[] = [
   {
     slug: 'vishwakarma-puja-celebration',
-    title: 'Vishwakarma Puja at United Infracore Limited: Celebrating Togetherness',
+    title: 'Vishwakarma Puja at United Infracore Limited: Celebrating Togetherness xxxxx',
     subtitle: 'Recognising craftsmanship, dedication, and the collective spirit of the United Infracore family.',
     category: 'Company Culture',
     categorySlug: 'culture',
