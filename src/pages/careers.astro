@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Careers | United Infracore Limited" 
+  description="Explore career opportunities at United Infracore Limited. Join a 7,000+ strong team delivering integrated industrial solutions and logistics across India."
+  keywords="United Infracore careers, industrial jobs Jamshedpur, Odisha plant operations jobs, heavy equipment operator jobs, engineering careers India"
+  image="/team-group.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Careers", url: "/careers" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Careers | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO WITH TEAM PHOTO BACKGROUND -->
+    <section class="page-hero careers-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Careers</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Careers at UIL</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Build Your Career at</span></span>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">United Infracore Limited</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Join a 7,000+ strong workforce delivering mission-critical industrial solutions, high-uptime plant logistics, and engineering excellence across India.
+        </p>
+      </div>
+    </section>
+
+    <!-- APPLICATION PATHWAYS (PRIMARY ACTION CARDS) -->
+    <section class="section application-section">
+      <div class="container">
+
+        <div class="section-intro text-center reveal">
+          <div class="eyebrow">Opportunities</div>
+          <h2>
+            <span class="text-reveal-wrap"><span class="text-reveal-line">Choose Your Application Channel</span></span>
+          </h2>
+          <p class="section-sub">
+            Explore open vacancies through our professional network or submit your resume directly to our recruitment team.
+          </p>
+        </div>
+
+        <div class="hiring-cards-grid reveal-group">
+
+          <!-- CARD 1: LinkedIn -->
+          <div class="hiring-card">
+            <div class="hiring-card-header">
+              <div class="hiring-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </div>
+              <h3 class="hiring-card-title">Apply via LinkedIn</h3>
+            </div>
+
+            <ul class="hiring-bullet-list">
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Explore active openings across engineering, operations, and site management</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Apply easily using your verified LinkedIn profile</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Connect directly with our talent acquisition team and receive role updates</span>
+              </li>
+            </ul>
+
+            <div class="hiring-card-action">
+              <a 
+                href="https://www.linkedin.com/company/united-infracore-ltd/jobs/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="btn btn-navy hiring-btn"
+              >
+                <span>View Jobs on LinkedIn</span>
+                <span class="btn-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- CARD 2: Direct Google Form -->
+          <div class="hiring-card">
+            <div class="hiring-card-header">
+              <div class="hiring-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+              </div>
+              <h3 class="hiring-card-title">Direct Application Form</h3>
+            </div>
+
+            <ul class="hiring-bullet-list">
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Quick online application with instant resume &amp; document upload</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Open for technical personnel, equipment operators &amp; plant engineers</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Direct review and fast-track processing by our central HR desk</span>
+              </li>
+            </ul>
+
+            <div class="hiring-card-action">
+              <button 
+                type="button" 
+                class="btn btn-gold hiring-btn"
+              >
+                <span>Apply via Application Form</span>
+                <span class="btn-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BRIEF INFO: LIFE AT UIL & CULTURE -->
+    <section class="section info-section">
+      <div class="container">
+        
+        <div class="info-content reveal">
+          <div class="eyebrow">Life at United Infracore</div>
+          <h2>
+            <span class="text-reveal-wrap"><span class="text-reveal-line">Why Build Your Future With Us?</span></span>
+          </h2>
+          <p class="lead-text">
+            With over a decade of operational excellence and a presence across major industrial corridors, United Infracore Limited offers a secure, growth-oriented, and safety-led environment. We value our workforce, providing structured work-life balance, progressive HR policies, and continuous skill advancement.
+          </p>
+        </div>
+
+        <div class="benefits-grid reveal-group delay-2">
+          
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="benefit-body">
+              <h4>Safety-Led Operations</h4>
+              <p>Strict site protocols, certified safety gear, routine health checks, and a zero incident commitment.</p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="benefit-body">
+              <h4>Good Work-Life Balance</h4>
+              <p>Structured shift planning, supportive welfare policies, and a respectful workplace environment.</p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="benefit-body">
+              <h4>Continuous Upskilling</h4>
+              <p>Hands-on operational training, heavy equipment certifications, and clear career progression.</p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div class="benefit-body">
+              <h4>PAN-India Stability</h4>
+              <p>Long-term project security working with India’s leading steel, metal, and heavy industry facilities.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

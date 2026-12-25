@@ -1,0 +1,333 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+
+const clients = [
+  {
+    name: "Tata Steel Limited",
+    sector: "Steel & Metallurgy",
+    logo: "/Clients/tatasteellogo.webp",
+    alt: "Tata Steel"
+  },
+  {
+    name: "JSW Steel",
+    sector: "Steel & Heavy Industry",
+    logo: "/Clients/JSwlogo.webp",
+    alt: "JSW Steel"
+  },
+  {
+    name: "Steel Authority of India Limited (SAIL)",
+    sector: "Public Sector Enterprise",
+    logo: "/Clients/SAIL_Logo.webp",
+    alt: "SAIL"
+  },
+  {
+    name: "Jindal Steel & Power",
+    sector: "Steel, Mining & Power",
+    logo: "/Clients/Jindal_logo_and_steel_power.webp",
+    alt: "Jindal Steel & Power"
+  },
+  {
+    name: "Tata BlueScope Steel",
+    sector: "Coated Steel Solutions",
+    logo: "/Clients/tatabluescope.webp",
+    alt: "Tata BlueScope Steel"
+  },
+  {
+    name: "Indian Railways",
+    sector: "National Infrastructure",
+    logo: "/Clients/IRlogo.webp",
+    alt: "Indian Railways"
+  },
+  {
+    name: "Bhushan Steel",
+    sector: "Steel Manufacturing",
+    logo: "/Clients/Bhushan-Steel-Gets-a-allied.webp",
+    alt: "Bhushan Steel"
+  },
+  {
+    name: "BALCO",
+    sector: "Aluminium & Natural Resources",
+    logo: "/Clients/BALCO_Logo.webp",
+    alt: "BALCO"
+  },
+  {
+    name: "Vedanta Limited",
+    sector: "Diversified Natural Resources",
+    logo: "/Clients/Vandandalogo.webp",
+    alt: "Vedanta"
+  },
+  {
+    name: "Jindal Stainless",
+    sector: "Stainless Steel Manufacturing",
+    logo: "/Clients/New/Jindalstainlessnew.webp",
+    alt: "Jindal Stainless"
+  },
+  {
+    name: "Lloyds Metals",
+    sector: "Mining & Steel",
+    logo: "/Clients/New/llyodsmetals.webp",
+    alt: "Lloyds Metals"
+  },
+  {
+    name: "Odisha Mining Corporation (OMC)",
+    sector: "Public Sector Mining",
+    logo: "/Clients/New/omclogo.webp",
+    alt: "Odisha Mining Corporation (OMC)"
+  },
+  {
+    name: "NECO Group",
+    sector: "Steel & Engineering",
+    logo: "/Clients/New/neco.webp",
+    alt: "NECO Group"
+  },
+  {
+    name: "Tata Group",
+    sector: "Industrial Conglomerate",
+    logo: "/Clients/New/tatagroup.webp",
+    alt: "Tata Group"
+  },
+  {
+    name: "Neelachal Ispat Nigam Limited (NINL)",
+    sector: "Integrated Steel",
+    logo: "/Clients/New/ninllogo.webp",
+    alt: "Neelachal Ispat Nigam Limited (NINL)"
+  }
+];
+---
+
+<Layout 
+  title="Key Clients | United Infracore Limited" 
+  description="Trusted integrated solutions partner to India's foremost metal, mining, and industrial enterprises including Tata Steel, JSW Steel, SAIL, JSPL, Vedanta, and Indian Railways."
+  keywords="United Infracore clients, Tata Steel, JSW Steel, SAIL, JSPL, Vedanta Aluminium, Usha Martin, Indian Railways, NINL, industrial partners India"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Key Clients", url: "/key-clients" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Key Clients | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Key Clients</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Enterprise Relationships</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Key Clients</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Serving India's leading industrial conglomerates with continuous, high-uptime plant operations, mechanized services, and heavy material logistics.
+        </p>
+      </div>
+    </section>
+
+    <!-- CLIENTS MATRIX SECTION -->
+    <section class="clients-page-section">
+      <div class="container">
+
+        <div class="clients-section-intro reveal">
+          <div class="eyebrow">Institutional Trust</div>
+          <h2>
+            <span class="text-reveal-wrap"><span class="text-reveal-line">Powering Major Heavy Industries</span></span>
+          </h2>
+          <p class="clients-intro-lead">
+            UIL executes critical in-plant operations across multiple continuous process sites nationwide for premier public and private sector leaders.
+          </p>
+        </div>
+
+        <!-- 3x3 LOGO GRID SHOWING ALL CLIENTS AT ONCE -->
+        <div class="clients-matrix-grid reveal-group delay-2">
+          {clients.map((client) => (
+            <div class="client-brand-card">
+              <div class="client-logo-holder">
+                <img 
+                  src={client.logo} 
+                  alt={client.alt} 
+                  class="client-brand-img"
+                  loading="eager"
+                />
+              </div>
+              <div class="client-brand-meta">
+                <span class="client-sector-tag">{client.sector}</span>
+                <h3 class="client-brand-name">{client.name}</h3>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .clients-page-section {
+    background: #FFFFFF;
+    padding: 36px 0 36px !important;
+  }
+
+  .clients-section-intro {
+    margin-bottom: 40px;
+    max-width: 680px;
+  }
+
+  .clients-section-intro h2 {
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(28px, 3.8vw, 38px);
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0 14px;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .clients-intro-lead {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: #64748B;
+    margin: 0;
+  }
+
+  /* 3x3 ALL-AT-ONCE CLIENT MATRIX */
+  .clients-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .client-brand-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 0;
+    padding: 38px 32px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(13, 25, 56, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .client-brand-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(13, 25, 56, 0.08);
+    border-color: #CBD5E1;
+  }
+
+  .client-logo-holder {
+    width: 100%;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    padding: 8px 12px;
+  }
+
+  .client-brand-img {
+    max-width: 85%;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .client-brand-card:hover .client-brand-img {
+    transform: scale(1.05);
+  }
+
+  .client-brand-meta {
+    width: 100%;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .client-sector-tag {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #17245B;
+    background: #F0F4FA;
+    padding: 3px 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .client-brand-name {
+    font-family: "Archivo", sans-serif;
+    font-size: 18px;
+    font-weight: 750;
+    color: var(--navy);
+    margin: 4px 0 0;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  /* RESPONSIVE LAYOUT */
+  @media (max-width: 1024px) {
+    .clients-page-section {
+      padding: 30px 0 32px !important;
+    }
+
+    .clients-matrix-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .clients-page-section {
+      padding: 20px 0 24px !important;
+    }
+
+    .clients-section-intro {
+      margin-bottom: 20px;
+    }
+
+    .clients-matrix-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .client-brand-card {
+      padding: 20px 16px 18px;
+    }
+
+    .client-logo-holder {
+      height: 70px;
+      margin-bottom: 12px;
+    }
+
+    .client-brand-img {
+      max-height: 100%;
+    }
+  }
+</style>

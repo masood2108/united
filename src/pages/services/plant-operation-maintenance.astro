@@ -1,0 +1,224 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
+import CTA from '../../components/CTA.astro';
+import Footer from '../../components/Footer.astro';
+
+const plantOperationImages = [
+  {
+    src: "/services/Plant Operation Maintenance/Plant-Operation-and-Maintenance.webp",
+    caption: "Integrated Plant Operation & Mechanical Maintenance Execution",
+    alt: "Plant Operation & Maintenance"
+  }
+];
+const siteUrl = (Astro.site?.origin || 'https://unitedinfracore.com').replace(/\/+$/, '');
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Plant Operation & Maintenance (O&M)",
+  "serviceType": "Industrial Plant Operation and Maintenance",
+  "provider": { "@type": "Corporation", "name": "United Infracore Limited", "url": siteUrl },
+  "areaServed": "IN",
+  "url": `${siteUrl}/services/plant-operation-maintenance`,
+  "image": `${siteUrl}/services/Plant%20Operation%20Maintenance/Plant-Operation-and-Maintenance.webp`,
+  "description": "24/7 Operation & Maintenance (O&M) across Blast Furnaces, Coke Ovens, Steel Melt Shops, Sinter Plants, and Ferroalloy Plants."
+};
+---
+
+<Layout 
+  title="Plant Operation & Maintenance (O&M) | United Infracore Limited" 
+  description="Comprehensive 24/7 Operation & Maintenance (O&M) services across Blast Furnace cast houses, Coke Ovens, Steel Melt Shops, Sinter Plants, and Ferroalloy plants."
+  keywords="plant operation and maintenance, O&M services, blast furnace cast house, coke oven operations, steel melt shop support, sinter plant maintenance, ferroalloy plant operations, United Infracore Limited"
+  image="/services/Plant Operation Maintenance/Plant-Operation-and-Maintenance.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/#services" },
+    { name: "Plant Operation & Maintenance", url: "/services/plant-operation-maintenance" }
+  ]}
+  schema={serviceSchema}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <a href="/#services">Services</a>
+          <span class="sep">/</span>
+          <span class="current">Plant Operation Maintenance</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Service 02</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Plant Operation Maintenance</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Comprehensive Operation & Maintenance (O&M) services across critical metallurgical departments, supported by heavy equipment and skilled manpower.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN SERVICE CONTENT -->
+    <section class="section overview-body-section">
+      <div class="container overview-body-grid">
+
+        <!-- SIDEBAR (LEFT) -->
+        <aside class="overview-sidebar reveal">
+          <div class="sidebar-card">
+            <span class="sidebar-tag">Summary</span>
+            <h4>Service Highlights</h4>
+            <div class="sidebar-divider"></div>
+            <ul class="sidebar-specs">
+              <li><strong>Sinter Plant:</strong> Mechanical maintenance & controlled sintering support</li>
+              <li><strong>Blast Furnace:</strong> Cast house management, hot metal operations support</li>
+              <li><strong>Steel Melting Shop:</strong> Equipment supply & maintenance, slag dosing/heaping, steel jam dispatch</li>
+              <li><strong>Additional Units:</strong> Direct Reduction of Iron (DRI), Base Blending, Coke plant</li>
+              <li><strong>Resources:</strong> Heavy equipment & skilled manpower</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-cta-card">
+            <h4>Inquire About This Service</h4>
+            <p>Connect with our team for plant operation and mechanical maintenance services.</p>
+            <a href="/contact" class="sidebar-cta-btn">
+              Contact Us
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT (RIGHT) -->
+        <div class="overview-main-copy reveal delay-2">
+
+          <!-- INTERACTIVE GALLERY CAROUSEL -->
+          <ServiceGallery 
+            images={plantOperationImages} 
+            title="Plant Operations & Technical Execution"
+            eyebrow="On-Site Visual Gallery"
+            id="maintenance-gallery"
+          />
+
+          <!-- SECTION 1: COMPREHENSIVE O&M SERVICES -->
+          <div>
+            <div class="eyebrow">O&M Overview</div>
+            <h2>Comprehensive Operation & Maintenance (O&M) Services</h2>
+            <p class="lead-text">
+              We provide turnkey 24/7 Operation & Maintenance (O&M) services, cast house technical management, and specialized equipment deployment across core metallurgical departments.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Departmental O&M Operations</h3>
+              <ul class="capability-checklist">
+                <li><strong>Blast Furnace & Cast House:</strong> 24*7 skilled cast house experts, tap hole opening, molten metal handling, pan preparation, dry pit cleaning, and slag haulage.</li>
+                <li><strong>Steel Melting Shop (SMS):</strong> Continuous equipment supply & maintenance (Cat 973D track loaders, Bobcats, forklifts), slag dosing, heaping, and steel jam loading.</li>
+                <li><strong>Sinter Plant & Coke Ovens:</strong> End-to-end mechanical maintenance, conveyor chute upkeep, and controlled sintering process support.</li>
+                <li><strong>Mineral Jigging Plant Operations:</strong> Specialized operation and maintenance of jigging plants for gravity-based metal separation and beneficiation.</li>
+                <li><strong>Auxiliary Facilities:</strong> Direct Reduction of Iron (DRI), Base Blending yards, Wire Rod Plant (WRP), and Lumps Breaking & Hauling units.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 2: SINTERING PROCESS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Department Focus 01</div>
+            <h2>Sinter Plant & The Sintering Process</h2>
+            <p class="lead-text">
+              Sintering involves the controlled thermal fusion of fine iron ore with flux and coke breeze to produce high-strength porous sinter cakes required for efficient blast furnace charging.
+            </p>
+            <p>
+              We provide complete mechanical maintenance, cooler fan overhauls, screen replacements, and continuous operational supervision for Sinter plants to guarantee zero unplanned downtime.
+            </p>
+          </div>
+
+          <!-- SECTION 3: BLAST FURNACE PROCESS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Department Focus 02</div>
+            <h2>Blast Furnace, Cast House & Hot Metal Logistics</h2>
+            <p class="lead-text">
+              The Blast Furnace is the critical hearth of ironmaking. We deliver complete operational support covering the full furnace lifecycle.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Cast House & Hot Metal Deliverables</h3>
+              <ul class="capability-checklist">
+                <li><strong>Tap Hole Opening & Lancing:</strong> Specialized hydraulic drilling and oxygen lancing for consistent tap hole opening.</li>
+                <li><strong>Hot Metal Handling:</strong> Cast house runner maintenance and molten metal transit support across steel and ferro alloy plants.</li>
+                <li><strong>Pan Preparation:</strong> Refractory coating and mechanical preparation of casting pans and ladles.</li>
+                <li><strong>Dedicated Equipment Fleet:</strong> On-site loaders, dumpers, and crawler machines ensuring seamless 24/7 hot metal and slag logistics.</li>
+                <li><strong>Access &amp; Equipment:</strong> Clearing locomotive tracks, supporting tuyere and leg replacement, and operating the pulverised coal injection drag chain.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 4: COKE OVEN OPERATIONS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Department Focus 03</div>
+            <h2>Coke Oven Operations</h2>
+            <p class="lead-text">
+              Operating crews, maintenance teams and mobile equipment support the coke oven battery from coal receipt through dispatch.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Coke Production Sequence &amp; Maintenance</h3>
+              <ul class="capability-checklist">
+                <li><strong>Coke Production Sequence:</strong> Raw material receipt &amp; handling, coal preparation &amp; blending, coal charging, carbonisation in the battery, coke pushing &amp; quenching, screening/crushing/sizing, by-product recovery &amp; gas handling, and dispatch logistics.</li>
+                <li><strong>Maintenance &amp; Site Services:</strong> Mechanical, electrical and instrumentation teams maintain oven doors, jambs and refractory linings, charging and pushing machines, coke guides and quench cars, conveyors, crushers and screens, backed by skilled manpower and environmental/safety controls.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 5: STEEL MELT SHOP SUPPORT -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Department Focus 04</div>
+            <h2>Steel Melt Shop Support</h2>
+            <p class="lead-text">
+              Furnace bays and ladle routes need clear working areas and reliable mobile equipment throughout the operating shift.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>SMS Bay &amp; Round-the-Clock Support</h3>
+              <ul class="capability-checklist">
+                <li><strong>Bay Operations:</strong> Clear spillages, support slag pot handling, clean the bay floor and keep ladle movement areas accessible.</li>
+                <li><strong>24-Hour Equipment Cover:</strong> Deploy specialised heavy mobile equipment around the clock, with housekeeping and area maintenance.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 6: FERROALLOY PLANT OPERATIONS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Department Focus 05</div>
+            <h2>Ferroalloy Plant Operations</h2>
+            <p class="lead-text">
+              UIL supports submerged arc furnace (SAF) and alloy-processing units, including briquetting and casting yard operations.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Ferroalloy Processing Scope</h3>
+              <ul class="capability-checklist">
+                <li><strong>Raw Material Preparation:</strong> Receive, size and blend ores, reductants and fluxes, and proportion the mix for furnace charging.</li>
+                <li><strong>Briquetting:</strong> Dose binder, compact and cure the mix while monitoring strength, throughput and equipment performance.</li>
+                <li><strong>Furnace Operations:</strong> Control power, electrodes, temperature and alloy chemistry through charging, melting and tapping.</li>
+                <li><strong>Pan &amp; Casting Yard:</strong> Dress casting beds, clean pans and remove slag and spills between furnace taps.</li>
+                <li><strong>Breaking, Sizing &amp; Sorting:</strong> Break FeMn, SiMn and FeCr into 10&ndash;50 mm or 10&ndash;100 mm sizes, control fines, and recycle briquettes to limit material losses.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+  </main>
+
+  <Footer />
+</Layout>

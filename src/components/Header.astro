@@ -1,0 +1,253 @@
+---
+---
+
+<header id="site-header">
+    <div class="container nav">
+
+        <a href="/" class="brand header-brand-link" aria-label="United Infracore Home">
+            <img src="/imglogo.webp" alt="United Infracore" class="header-logo-img" />
+            <div class="header-brand-text">
+                <span class="header-brand-title">UNITED<br />INFRACORE LTD</span>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary Navigation">
+
+            <div class="nav-item has-dropdown">
+                <a href="/#about" class="nav-link">
+                    About Us
+                    <svg class="dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" stroke-width="2.2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <div class="dropdown-menu">
+                    <ul class="dropdown-list">
+                        <li><a href="/company-overview">Company Overview</a></li>
+                        <li><a href="/directors-desk">Director's Desk</a></li>
+                        <li><a href="/awards-and-associations">Awards and Associations</a></li>
+                        <li><a href="/careers">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item has-dropdown">
+                <a href="/#services" class="nav-link">
+                    Services
+                    <svg class="dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" stroke-width="2.2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <div class="dropdown-menu dropdown-menu-wide">
+                    <ul class="dropdown-list">
+                        <li><a href="/services/plant-logistics-raw-material-handling">Raw Material Handling &amp; Logistics</a></li>
+                        <li><a href="/services/plant-operation-maintenance">Plant Operation &amp; Maintenance</a></li>
+                        <li><a href="/services/process-management-solutions">Hot Slag Handling &amp; Metal Recovery</a></li>
+                        <li><a href="/services/heavy-equipment-hiring">Heavy Mobile Equipment Support</a></li>
+                        <li><a href="/services/industrial-mechanized-housekeeping">Industrial Housekeeping</a></li>
+                        <li><a href="/services/value-added-services">Manpower &amp; Industrial Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <a href="/csr" class="nav-link">CSR Initiatives</a>
+            <a href="/key-clients" class="nav-link">Key Clients</a>
+            <a href="/careers" class="nav-link">Careers</a>
+            <a href="/blogs" class="nav-link">Blogs</a>
+
+        </nav>
+
+        <a href="/contact" class="btn nav-cta">
+            Contact Us
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-toggle" class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+        </button>
+
+    </div>
+</header>
+
+<!-- Mobile Navigation Drawer (placed outside header to escape backdrop-filter containing block) -->
+<div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobile-backdrop"></div>
+    <div class="mobile-drawer-content">
+        <div class="mobile-drawer-header">
+            <a href="/" class="mobile-drawer-brand header-brand-link" aria-label="United Infracore Home">
+                <img src="/imglogo.webp" alt="United Infracore" class="header-logo-img" />
+                <div class="header-brand-text">
+                    <span class="header-brand-title">UNITED<br />INFRACORE LTD</span>
+                </div>
+            </a>
+            <button id="mobile-drawer-close" class="mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+
+        <nav class="mobile-menu-nav">
+            <!-- About Us Accordion -->
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-group-toggle" aria-expanded="false">
+                    <span>About Us</span>
+                    <svg class="mobile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </button>
+                <ul class="mobile-sublist">
+                    <li><a href="/company-overview">Company Overview</a></li>
+                    <li><a href="/directors-desk">Director's Desk</a></li>
+                    <li><a href="/awards-and-associations">Awards and Associations</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                </ul>
+            </div>
+
+            <!-- Services Accordion -->
+            <div class="mobile-nav-group">
+                <button type="button" class="mobile-group-toggle" aria-expanded="false">
+                    <span>Services</span>
+                    <svg class="mobile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </button>
+                <ul class="mobile-sublist">
+                    <li><a href="/services/plant-logistics-raw-material-handling">Raw Material Handling &amp; Logistics</a></li>
+                    <li><a href="/services/plant-operation-maintenance">Plant Operation &amp; Maintenance</a></li>
+                    <li><a href="/services/process-management-solutions">Hot Slag Handling &amp; Metal Recovery</a></li>
+                    <li><a href="/services/heavy-equipment-hiring">Heavy Mobile Equipment Support</a></li>
+                    <li><a href="/services/industrial-mechanized-housekeeping">Industrial Housekeeping</a></li>
+                    <li><a href="/services/value-added-services">Manpower &amp; Industrial Support</a></li>
+                </ul>
+            </div>
+
+            <a href="/csr" class="mobile-link">CSR Initiatives</a>
+            <a href="/key-clients" class="mobile-link">Key Clients</a>
+            <a href="/careers" class="mobile-link">Careers</a>
+            <a href="/blogs" class="mobile-link">Blogs</a>
+
+            <div class="mobile-cta-wrap">
+                <a href="/contact" class="btn mobile-cta-btn">Contact Us</a>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<script is:inline>
+(function() {
+    function getElements() {
+        return {
+            toggleBtn: document.getElementById('mobile-toggle'),
+            drawer: document.getElementById('mobile-drawer'),
+            closeBtn: document.getElementById('mobile-drawer-close'),
+            backdrop: document.getElementById('mobile-backdrop')
+        };
+    }
+
+    function openDrawer() {
+        const { toggleBtn, drawer } = getElements();
+        if (!drawer || !toggleBtn) return;
+        drawer.classList.add('is-open');
+        toggleBtn.classList.add('is-active');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (window.lenis && typeof window.lenis.stop === 'function') {
+            window.lenis.stop();
+        }
+    }
+
+    function closeDrawer() {
+        const { toggleBtn, drawer } = getElements();
+        if (!drawer) return;
+        drawer.classList.remove('is-open');
+        if (toggleBtn) {
+            toggleBtn.classList.remove('is-active');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (window.lenis && typeof window.lenis.start === 'function') {
+            window.lenis.start();
+        }
+    }
+
+    function toggleDrawer() {
+        const { drawer } = getElements();
+        if (!drawer) return;
+        if (drawer.classList.contains('is-open')) {
+            closeDrawer();
+        } else {
+            openDrawer();
+        }
+    }
+
+    // Attach delegated handlers only once to prevent duplicate listeners
+    if (!window.__uilMobileNavInitialized) {
+        window.__uilMobileNavInitialized = true;
+
+        document.addEventListener('click', function(e) {
+            // 1. Mobile Menu Toggle Button
+            const toggleEl = e.target.closest('#mobile-toggle');
+            if (toggleEl) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleDrawer();
+                return;
+            }
+
+            // 2. Mobile Drawer Close Button or Backdrop
+            const closeEl = e.target.closest('#mobile-drawer-close, #mobile-backdrop');
+            if (closeEl) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeDrawer();
+                return;
+            }
+
+            // 3. Mobile Accordion Group Toggle
+            const groupToggle = e.target.closest('.mobile-group-toggle');
+            if (groupToggle) {
+                e.preventDefault();
+                e.stopPropagation();
+                const isExpanded = groupToggle.getAttribute('aria-expanded') === 'true';
+                groupToggle.setAttribute('aria-expanded', String(!isExpanded));
+                const sublist = groupToggle.nextElementSibling;
+                if (sublist) {
+                    sublist.classList.toggle('is-open', !isExpanded);
+                }
+                return;
+            }
+
+            // 4. Mobile Drawer Navigation Links (Close drawer when navigating)
+            const mobileLink = e.target.closest('.mobile-menu-nav a');
+            if (mobileLink) {
+                closeDrawer();
+                return;
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const { drawer } = getElements();
+                if (drawer && drawer.classList.contains('is-open')) {
+                    closeDrawer();
+                }
+            }
+        });
+
+        // Close on viewport resize > 1024px
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1024) {
+                const { drawer } = getElements();
+                if (drawer && drawer.classList.contains('is-open')) {
+                    closeDrawer();
+                }
+            }
+        });
+    }
+
+    // Ensure drawer state is clean on page navigation / astro swap
+    document.addEventListener('astro:page-load', closeDrawer);
+    document.addEventListener('astro:after-swap', closeDrawer);
+})();
+</script>

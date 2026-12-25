@@ -1,0 +1,103 @@
+---
+// WhyUIL.astro - Core strengths and value pillars for United Infracore Limited
+const pillars = [
+  {
+    num: "01",
+    title: "Safety",
+    desc: "Zero Incident policy, rigorous site protocols, and uncompromised health & safety governance across all locations.",
+    link: "/company-overview",
+    accent: "navy",
+    iconBg: "blue",
+    // Industrial safety shield with checkmark
+    iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`
+  },
+  {
+    num: "02",
+    title: "Integrity",
+    desc: "The largest integrated service provider having a strong nationwide presence and transparent corporate governance.",
+    link: "/company-overview",
+    accent: "gold",
+    iconBg: "gold",
+    // Balance / ethical governance
+    iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`
+  },
+  {
+    num: "03",
+    title: "Quality",
+    desc: "Provides total industrial solutions, maintaining high quality standards and state-of-the-art facilities.",
+    link: "/company-overview",
+    accent: "navy",
+    iconBg: "blue",
+    // Precision engineering gear / cog
+    iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+  },
+  {
+    num: "04",
+    title: "Capability",
+    desc: "Deep operational domain expertise, heavy equipment fleets, and high-capacity plant logistics execution.",
+    link: "/company-overview",
+    accent: "gold",
+    iconBg: "gold",
+    // Analytical / operational capability 3-bar chart
+    iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="8" rx="1"/><rect x="10.25" y="5" width="3.5" height="16" rx="1"/><rect x="16.5" y="9" width="3.5" height="12" rx="1"/></svg>`
+  },
+  {
+    num: "05",
+    title: "Trustworthy",
+    desc: "A trusted industrial partner to India's foremost metal, cement, and continuous process brands.",
+    link: "/company-overview",
+    accent: "navy",
+    iconBg: "blue",
+    // Collaborative partner & trusted team
+    iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+  }
+];
+---
+
+<section class="section why-uil-section" id="why-uil" aria-label="Why United Infracore Limited">
+  <div class="container why-uil-container">
+
+    <!-- EDITORIAL SECTION HEADER -->
+    <div class="why-uil-header">
+      <div class="why-uil-header-left reveal">
+        <div class="eyebrow">Why Choose Us</div>
+        <h2>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Built on Trust.</span></span>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Driven by Performance</span></span>
+        </h2>
+      </div>
+      <div class="why-uil-header-right reveal delay-2">
+        <p class="why-uil-lead">
+          We always believe in maintaining all professional values, uncompromised safety standards and have received high recognition and appreciation by all leading and respectable Metal and Mining Industries.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 CORE PILLARS GRID -->
+    <div class="why-uil-grid reveal-group delay-3">
+      {pillars.map((pillar) => (
+        <article class={`why-uil-card card-accent-${pillar.accent}`}>
+          <div class="why-uil-card-top">
+            <span class="why-uil-num" aria-hidden="true">{pillar.num}</span>
+            <div class={`why-uil-icon-wrap icon-bg-${pillar.iconBg}`} set:html={pillar.iconSvg}></div>
+          </div>
+
+          <div class="why-uil-card-body">
+            <h3 class="why-uil-title">{pillar.title}</h3>
+            <p class="why-uil-desc">{pillar.desc}</p>
+          </div>
+
+          <div class="why-uil-card-footer">
+            <a href={pillar.link} class="why-uil-link">
+              <span>Learn more</span>
+              <svg class="why-uil-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

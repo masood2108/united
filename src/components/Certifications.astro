@@ -1,0 +1,121 @@
+---
+// Certifications.astro - Verified Institutional Accreditations, ISO IMS Certifications & National Safety Council Governance
+const certs = [
+  {
+    num: "01",
+    standard: "ISO 9001:2015",
+    type: "Quality Management System",
+    regNo: "BSCIC / BN22326 / 21436",
+    scope: "Bulk material handling, plant operation & maintenance, raw material logistics, and mechanized housekeeping.",
+    bgImage: "/certifications/cert_qms_bg.webp",
+    badgeImage: "/certifications/iso-9001.webp",
+    fallbackText: "ISO 9001"
+  },
+  {
+    num: "02",
+    standard: "ISO 14001:2015",
+    type: "Environmental Management",
+    regNo: "BSCIC / BN22324 / 21320",
+    scope: "0-80mm LD slag weathering, dust suppression, solid waste processing, and industrial environmental mitigation.",
+    bgImage: "/certifications/cert_ems_bg.webp",
+    badgeImage: "/certifications/iso-14001.webp",
+    fallbackText: "ISO 14001"
+  },
+  {
+    num: "03",
+    standard: "ISO 45001:2018",
+    type: "Occupational Health & Safety",
+    regNo: "BSCIC / BN22324 / 21321",
+    scope: "Blast furnace cast house operations, molten metal handling, gas monitoring, and zero-accident protocol governance.",
+    bgImage: "/certifications/cert_ohs_bg.webp",
+    badgeImage: "/certifications/iso-45001.webp",
+    fallbackText: "ISO 45001"
+  },
+  {
+    num: "04",
+    standard: "National Safety Council",
+    type: "Institutional Membership",
+    regNo: "VIDE: CM-JHK-11",
+    scope: "Continuous workforce safety counseling, SOP training modules, routine health surveillance, and daily tool box talks.",
+    bgImage: "/certifications/cert_nsc_bg.webp",
+    badgeImage: "/certifications/nsc-logo.webp",
+    fallbackText: "NSC"
+  }
+];
+---
+
+<section class="section cert-section" id="certifications" aria-label="Certifications and Safety Governance">
+  <div id="awards"></div>
+  <div class="container">
+
+    <!-- EDITORIAL SECTION HEADER -->
+    <div class="cert-header">
+      <div class="cert-header-left reveal">
+        <div class="eyebrow">Accreditations</div>
+        <h2>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">ISO Certifications & Safety Standards</span></span>
+        </h2>
+      </div>
+      <div class="cert-header-right reveal delay-2">
+        <p class="cert-lead">
+          We maintain certified quality, environmental, and safety management systems to meet the operational and statutory standards of India's core heavy manufacturing plants.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 TECHNICAL COMPLIANCE CARDS MATCHING REFERENCE DESIGN -->
+    <div class="cert-grid reveal-group delay-3">
+      {certs.map((c) => (
+        <article class="cert-card-v2">
+          <!-- CARD TOP IMAGE BANNER -->
+          <div class="cert-card-banner">
+            <img 
+              src={c.bgImage} 
+              alt={c.standard} 
+              class="cert-banner-bg" 
+              loading="lazy" 
+              decoding="async" 
+            />
+            <div class="cert-banner-overlay" aria-hidden="true"></div>
+
+            <!-- Number & Line on top-left -->
+            <div class="cert-banner-num">
+              <span>{c.num}</span>
+              <span class="banner-num-line"></span>
+            </div>
+
+            <!-- Circular ISO / NSC Badge slot on top-right -->
+            <div class="cert-banner-badge" aria-hidden="true">
+              <img 
+                src={c.badgeImage} 
+                alt="" 
+                class="cert-badge-logo" 
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
+              />
+              <div class="cert-badge-fallback">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v8M8 12h8"/>
+                </svg>
+                <span>{c.fallbackText}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD WHITE BODY -->
+          <div class="cert-card-content">
+            <h3 class="cert-v2-standard">{c.standard}</h3>
+            <div class="cert-v2-type">{c.type}</div>
+            
+            <div class="cert-v2-reg">
+              <span class="cert-reg-prefix">Reg. No:</span> {c.regNo}
+            </div>
+
+            <p class="cert-v2-scope">{c.scope}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

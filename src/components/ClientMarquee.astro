@@ -1,0 +1,73 @@
+---
+const clients = [
+  { name: "Tata Steel", logo: "/Clients/tatasteellogo.webp" },
+  { name: "JSW Steel", logo: "/Clients/JSwlogo.webp" },
+  { name: "Steel Authority of India (SAIL)", logo: "/Clients/SAIL_Logo.webp" },
+  { name: "Jindal Stainless", logo: "/Clients/New/Jindalstainlessnew.webp" },
+  { name: "Lloyds Metals", logo: "/Clients/New/llyodsmetals.webp" },
+  { name: "Tata BlueScope Steel", logo: "/Clients/tatabluescope.webp" },
+  { name: "Indian Railways", logo: "/Clients/IRlogo.webp" },
+  { name: "Odisha Mining Corporation (OMC)", logo: "/Clients/New/omclogo.webp" },
+  { name: "NECO Group", logo: "/Clients/New/neco.webp" },
+  { name: "Jindal Steel & Power", logo: "/Clients/Jindal_logo_and_steel_power.webp" },
+  { name: "Tata Group", logo: "/Clients/New/tatagroup.webp" },
+  { name: "Vedanta Limited", logo: "/Clients/Vandandalogo.webp" },
+  { name: "BALCO", logo: "/Clients/BALCO_Logo.webp" },
+  { name: "Neelachal Ispat Nigam Limited (NINL)", logo: "/Clients/New/ninllogo.webp" },
+  { name: "Bhushan Steel", logo: "/Clients/Bhushan-Steel-Gets-a-allied.webp" },
+];
+---
+
+<section class="client-marquee-section" id="clients" aria-label="Trusted by Industry Leaders">
+  <div class="container">
+    <div class="marquee-header">
+      <div class="eyebrow">Client Partnerships</div>
+      <h2>Trusted by India's Core Industrial Leaders</h2>
+      <p>Operational partners across integrated steel plants, mining sites, and continuous manufacturing facilities nationwide.</p>
+    </div>
+  </div>
+
+  <!-- SEAMLESS HARDWARE-ACCELERATED INFINITE MARQUEE -->
+  <div class="logo-loop-container" role="region" aria-label="Partner enterprise logos">
+    <!-- Left & Right Seamless Fade Masks -->
+    <div class="logo-loop-fade left" aria-hidden="true"></div>
+    <div class="logo-loop-fade right" aria-hidden="true"></div>
+
+    <!-- Scrolling Track -->
+    <div class="logo-loop-track">
+      <!-- Sequence 1 -->
+      <ul class="logo-loop-seq" role="list">
+        {clients.map((client) => (
+          <li class="logo-loop-item" role="listitem">
+            <img
+              src={client.logo}
+              alt={client.name}
+              title={client.name}
+              loading="eager"
+              decoding="async"
+              draggable="false"
+              class="logo-loop-img"
+            />
+          </li>
+        ))}
+      </ul>
+
+      <!-- Sequence 2 (Duplicate for 100% Seamless Infinite Loop) -->
+      <ul class="logo-loop-seq" role="list" aria-hidden="true">
+        {clients.map((client) => (
+          <li class="logo-loop-item" role="listitem">
+            <img
+              src={client.logo}
+              alt={client.name}
+              title={client.name}
+              loading="eager"
+              decoding="async"
+              draggable="false"
+              class="logo-loop-img"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

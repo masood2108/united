@@ -1,0 +1,375 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Feature from '../components/Feature.astro';
+import Footer from '../components/Footer.astro';
+
+const servicesList = [
+  "Raw Material Handling & Logistics",
+  "Plant Operation & Maintenance",
+  "Hot Slag Handling & Metal Recovery",
+  "Heavy Mobile Equipment Support",
+  "Industrial Mechanized Housekeeping",
+  "Manpower & Industrial Support",
+  "Other"
+];
+---
+
+<Layout 
+  title="Contact Us | United Infracore Limited" 
+  description="Get in touch with United Infracore Limited in Jamshedpur for raw material handling, plant O&M, hot slag recovery, heavy equipment hiring, and mechanized housekeeping."
+  keywords="contact United Infracore Limited, Jamshedpur head office, Bistupur Jamshedpur, industrial service inquiry, inquiry@unitedinfracore.com"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Contact Us", url: "/contact" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Us | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Contact Us</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Direct Communication</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Contact Us</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Connect with our corporate leadership, regional operations teams, or submit an inquiry for turnkey industrial plant solutions.
+        </p>
+      </div>
+    </section>
+
+    <!-- QUICK CONTACT CARDS STRIP -->
+    <section class="contact-strip-section">
+      <div class="container">
+        <div class="contact-strip-grid reveal-group delay-2">
+          
+          <!-- PHONE CARD -->
+          <div class="strip-card">
+            <div class="strip-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="strip-content">
+              <span class="strip-label">Direct Phone</span>
+              <a href="tel:+916572321449" class="strip-value">+91 657 2321449</a>
+              <span class="strip-meta">Mon – Sat, 9:00 AM – 7:00 PM</span>
+            </div>
+          </div>
+
+          <!-- EMAIL CARD -->
+          <div class="strip-card">
+            <div class="strip-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="strip-content">
+              <span class="strip-label">Email Inquiries</span>
+              <a href="mailto:inquiry@unitedinfracore.com" class="strip-value">inquiry@unitedinfracore.com</a>
+            </div>
+          </div>
+
+          <!-- HEADQUARTERS CARD -->
+          <div class="strip-card">
+            <div class="strip-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="strip-content">
+              <span class="strip-label">Main Locations</span>
+              <span class="strip-value text-dark">Jamshedpur & Kolkata</span>
+              <span class="strip-meta">Operating across industrial hubs in India</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN FORM & DIRECT OFFICE MAPS SECTION -->
+    <section class="section contact-body-section">
+      <div class="container contact-body-grid">
+
+        <!-- LEFT COLUMN: CONTACT FORM -->
+        <div class="contact-form-wrapper reveal">
+          <div class="contact-form-card">
+            <div class="form-header">
+              <div class="eyebrow">Inquiry Desk</div>
+              <h2>
+                <span class="text-reveal-wrap"><span class="text-reveal-line">Send Us a Message</span></span>
+              </h2>
+              <p class="form-desc">
+                Fill out the form below with your project requirements and our operations team will respond promptly.
+              </p>
+            </div>
+
+            <form id="contact-form" class="contact-form">
+              <div id="form-status" class="form-status-box" style="display: none;"></div>
+
+              <!-- Honeypot Trap (hidden from visual users and screen readers) -->
+              <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+                <label for="company_fax">Company Fax Number</label>
+                <input
+                  type="text"
+                  id="company_fax"
+                  name="company_fax"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="form-row form-row-2">
+                <!-- Name -->
+                <div class="form-group">
+                  <label for="name" class="form-label">Name <span class="req">*</span></label>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    class="form-input" 
+                    placeholder="Enter Name" 
+                    required 
+                  />
+                </div>
+
+                <!-- Mobile No. -->
+                <div class="form-group">
+                  <label for="mobile" class="form-label">Mobile No. <span class="req">*</span></label>
+                  <input 
+                    type="tel" 
+                    id="mobile" 
+                    name="mobile" 
+                    class="form-input" 
+                    placeholder="Enter Contact No." 
+                    required 
+                  />
+                </div>
+              </div>
+
+              <div class="form-row form-row-2">
+                <!-- Email Id -->
+                <div class="form-group">
+                  <label for="email" class="form-label">Email Id <span class="req">*</span></label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-input" 
+                    placeholder="Enter Email Id" 
+                    required 
+                  />
+                </div>
+
+                <!-- Subject -->
+                <div class="form-group">
+                  <label for="subject" class="form-label">Subject <span class="req">*</span></label>
+                  <input 
+                    type="text" 
+                    id="subject" 
+                    name="subject" 
+                    class="form-input" 
+                    placeholder="Enter Subject" 
+                    required 
+                  />
+                </div>
+              </div>
+
+              <!-- Select Service -->
+              <div class="form-group">
+                <label for="service" class="form-label">Select Service <span class="req">*</span></label>
+                <div class="select-wrapper">
+                  <select id="service" name="service" class="form-select" required>
+                    <option value="" disabled selected>--Select Service--</option>
+                    {servicesList.map((service) => (
+                      <option value={service}>{service}</option>
+                    ))}
+                  </select>
+                  <svg class="select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Your Comments -->
+              <div class="form-group">
+                <label for="comments" class="form-label">Your Comments <span class="req">*</span></label>
+                <textarea 
+                  id="comments" 
+                  name="comments" 
+                  class="form-textarea" 
+                  rows="4" 
+                  minlength="10"
+                  maxlength="5000"
+                  placeholder="Your Comments (minimum 10 characters)" 
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="submit-btn" class="btn contact-submit-btn">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-loading" style="display: none;">
+                  <svg class="spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-linecap="round"/>
+                  </svg>
+                  Sending...
+                </span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: DIRECT OFFICE CARDS & MAPS -->
+        <div class="contact-info-wrapper reveal delay-2">
+
+          <!-- CORPORATE OFFICE -->
+          <div class="office-location-card">
+            <div class="office-card-header">
+              <span class="office-badge">Corporate Office</span>
+              <h3>United Infracore Limited</h3>
+              <p class="office-address">12, Diagonal Road, Bistupur Jamshedpur 831001</p>
+            </div>
+            <div class="office-map-frame">
+              <iframe 
+                src="https://maps.google.com/maps?q=United+Infracore+Limited,+12,+Diagonal+Road,+Bistupur,+Jamshedpur,+Jharkhand+831001&t=&z=16&ie=UTF8&iwloc=B&output=embed" 
+                width="100%" 
+                height="210" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="United Infracore Limited - Corporate Office Jamshedpur"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- HEAD OFFICE -->
+          <div class="office-location-card">
+            <div class="office-card-header">
+              <span class="office-badge">Head Office</span>
+              <h3>United Infracore Limited</h3>
+              <p class="office-address">Wellesly Mansion, 44 Rafi Ahmad Kidwai Road, Kolkata-17</p>
+            </div>
+            <div class="office-map-frame">
+              <iframe 
+                src="https://maps.google.com/maps?q=United+Infracore+Limited,+Wellesly+Mansion,+44+Rafi+Ahmad+Kidwai+Road,+Kolkata,+West+Bengal+700017&t=&z=16&ie=UTF8&iwloc=B&output=embed" 
+                width="100%" 
+                height="210" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="United Infracore Limited - Head Office Kolkata"
+              ></iframe>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OPERATIONAL STANDARDS FEATURE -->
+    <Feature />
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline data-astro-rerun>
+  (function() {
+    function initContactForm() {
+      const form = document.getElementById('contact-form');
+      if (!form || form.hasAttribute('data-contact-init')) return;
+      form.setAttribute('data-contact-init', 'true');
+
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = submitBtn?.querySelector('.btn-text');
+      const btnLoading = submitBtn?.querySelector('.btn-loading');
+      const btnArrow = submitBtn?.querySelector('.btn-arrow');
+      const statusBox = document.getElementById('form-status');
+      let formLoadedAt = Date.now();
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        if (!statusBox || !submitBtn || !btnText || !btnLoading) return;
+
+        // Loading UI State
+        submitBtn.disabled = true;
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline-flex';
+        if (btnArrow) btnArrow.style.display = 'none';
+        statusBox.style.display = 'none';
+        statusBox.className = 'form-status-box';
+
+        const formData = new FormData(form);
+        const data = {
+          ...Object.fromEntries(formData.entries()),
+          _clientTime: formLoadedAt
+        };
+
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            statusBox.textContent = result.message || 'Thank you! Your message has been sent successfully.';
+            statusBox.className = 'form-status-box status-success';
+            statusBox.style.display = 'block';
+            form.reset();
+            formLoadedAt = Date.now();
+          } else {
+            statusBox.textContent = result.message || 'Failed to send your message. Please check all fields and try again.';
+            statusBox.className = 'form-status-box status-error';
+            statusBox.style.display = 'block';
+          }
+        } catch (err) {
+          statusBox.textContent = 'A network error occurred. Please check your connection or call us directly at +91 657 2321449.';
+          statusBox.className = 'form-status-box status-error';
+          statusBox.style.display = 'block';
+        } finally {
+          submitBtn.disabled = false;
+          btnText.style.display = 'inline';
+          btnLoading.style.display = 'none';
+          if (btnArrow) btnArrow.style.display = 'inline';
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initContactForm);
+    } else {
+      initContactForm();
+    }
+    document.addEventListener('astro:page-load', initContactForm);
+  })();
+</script>

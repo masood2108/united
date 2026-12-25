@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="United Infracore Limited | Page Not Found" 
+  description="The page you're looking for doesn't exist or has been moved."
+  noindex={true}
+>
+  <Header />
+
+  <main class="not-found-page">
+    <div class="container not-found-container">
+      <span class="not-found-code">404</span>
+      <h1 class="not-found-title">Page Not Found</h1>
+      <p class="not-found-desc">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div class="not-found-action">
+        <a href="/" class="not-found-btn">
+          <span>Return to Home</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .not-found-page {
+    min-height: calc(100vh - 88px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #0D1938;
+    padding: 140px 24px 100px;
+    box-sizing: border-box;
+  }
+
+  .not-found-container {
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .not-found-code {
+    display: block;
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(64px, 10vw, 96px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #17245B;
+    margin-bottom: 20px;
+    user-select: none;
+  }
+
+  .not-found-title {
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #0D1938;
+    margin: 0 0 12px;
+  }
+
+  .not-found-desc {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #64748B;
+    margin: 0 0 32px;
+    max-width: 420px;
+  }
+
+  .not-found-action {
+    display: flex;
+    justify-content: center;
+  }
+
+  .not-found-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #0D1938;
+    color: #FFFFFF !important;
+    border: 1px solid #0D1938;
+    padding: 14px 30px;
+    border-radius: 0;
+    font-family: "Archivo", sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 8px rgba(13, 25, 56, 0.08);
+  }
+
+  .not-found-btn svg {
+    transition: transform 0.2s ease;
+  }
+
+  .not-found-btn:hover {
+    background: #17245B;
+    border-color: #17245B;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(13, 25, 56, 0.16);
+  }
+
+  .not-found-btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 768px) {
+    .not-found-page {
+      padding: 120px 20px 80px;
+      min-height: 65vh;
+    }
+  }
+</style>

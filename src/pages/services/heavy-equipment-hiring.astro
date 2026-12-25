@@ -1,0 +1,189 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
+import CTA from '../../components/CTA.astro';
+import Footer from '../../components/Footer.astro';
+
+const heavyEquipmentImages = [
+  {
+    src: "/services/Hiring of Heavy Equipment/1.webp",
+    caption: "Heavy Earthmoving Machinery, Hydraulic Excavators & Backhoes",
+    alt: "Heavy Earthmoving Machinery"
+  },
+  {
+    src: "/services/Hiring of Heavy Equipment/2.webp",
+    caption: "Mobile Cranes & Heavy Industrial Lifting Equipment",
+    alt: "Mobile Cranes & Lifting Fleet"
+  },
+  {
+    src: "/services/Hiring of Heavy Equipment/3.webp",
+    caption: "Heavy Wheel Loaders & Bulk Material Handling Fleet",
+    alt: "Wheel Loaders and Material Handlers"
+  },
+  {
+    src: "/services/Hiring of Heavy Equipment/4.webp",
+    caption: "Heavy Construction & In-Plant Utility Support Fleet",
+    alt: "In-Plant Support Fleet"
+  },
+  {
+    src: "/services/Hiring of Heavy Equipment/5.webp",
+    caption: "Specialized On-Site Industrial Heavy Machine Deployments",
+    alt: "Heavy Equipment Deployments"
+  }
+];
+const siteUrl = (Astro.site?.origin || 'https://unitedinfracore.com').replace(/\/+$/, '');
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Heavy Mobile Equipment Support & Hiring",
+  "serviceType": "Heavy Equipment Fleet Hiring",
+  "provider": { "@type": "Corporation", "name": "United Infracore Limited", "url": siteUrl },
+  "areaServed": "IN",
+  "url": `${siteUrl}/services/heavy-equipment-hiring`,
+  "image": `${siteUrl}/services/Hiring%20of%20Heavy%20Equipment/1.webp`,
+  "description": "Short- and long-term hiring of 800+ heavy machines including Liebherr industrial handlers, hydraulic excavators, loaders, dumpers, and magnetic cranes with certified operators."
+};
+---
+
+<Layout 
+  title="Heavy Mobile Equipment Support & Hiring | United Infracore Limited" 
+  description="Hiring of 800+ heavy earthmoving machines, Liebherr industrial handlers, wheel loaders, dumpers, aerial lifts, and cranes with certified operators across India."
+  keywords="heavy equipment hiring, heavy mobile equipment support, Liebherr industrial handler, hydraulic excavators, wheel loaders, Hyva tippers, skid steer loaders, magnetic cranes, United Infracore Limited"
+  image="/services/Hiring of Heavy Equipment/1.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/#services" },
+    { name: "Heavy Mobile Equipment Support", url: "/services/heavy-equipment-hiring" }
+  ]}
+  schema={serviceSchema}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <a href="/#services">Services</a>
+          <span class="sep">/</span>
+          <span class="current">Hiring of Heavy Equipment</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Service 04</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Hiring of Heavy Equipment</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Providing heavy constructional, aerial, commercial, and utility vehicles on required terms from an active fleet of more than 800 machines.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN SERVICE CONTENT -->
+    <section class="section overview-body-section">
+      <div class="container overview-body-grid">
+
+        <!-- SIDEBAR (LEFT) -->
+        <aside class="overview-sidebar reveal">
+          <div class="sidebar-card">
+            <span class="sidebar-tag">Summary</span>
+            <h4>Service Highlights</h4>
+            <div class="sidebar-divider"></div>
+            <ul class="sidebar-specs">
+              <li><strong>Fleet Scale:</strong> More than 800 heavy machines & commercial vehicles</li>
+              <li><strong>Equipment Types:</strong> Heavy constructional, aerial equipment, utility vehicles</li>
+              <li><strong>Terms:</strong> Available on customized and required operational terms</li>
+              <li><strong>Support:</strong> Regular maintenance, servicing, and skilled operators</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-cta-card">
+            <h4>Inquire About This Service</h4>
+            <p>Connect with our equipment desk for hiring terms and machine specifications.</p>
+            <a href="/contact" class="sidebar-cta-btn">
+              Contact Us
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT (RIGHT) -->
+        <div class="overview-main-copy reveal delay-2">
+
+          <!-- INTERACTIVE GALLERY CAROUSEL -->
+          <ServiceGallery 
+            images={heavyEquipmentImages} 
+            title="800+ Heavy Machinery & Fleet in Action"
+            eyebrow="Fleet Visual Showcase"
+            id="equipment-gallery"
+          />
+
+          <!-- SECTION 1: EQUIPMENT CATEGORIES & FLEET CATALOG -->
+          <div>
+            <div class="eyebrow">Fleet Scope</div>
+            <h2>Industrial Machinery & Equipment Fleet Available for Hiring</h2>
+            <p class="lead-text">
+              We provide turnkey machinery hiring solutions tailored to diverse plant requirements, supporting Central Maintenance Planning, RMSH Intra-Plant operations, and infrastructure projects.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Comprehensive Fleet Categories</h3>
+              <ul class="capability-checklist">
+                <li><strong>Cranes & Material Handling:</strong> Liebherr make Industrial Handlers, Electro-Magnetic Cranes, Rough Terrain (R.T) Cranes, Wheel Mounted Hydraulic Telescopic Cranes, and F15 Hydra Cranes.</li>
+                <li><strong>Aerial Work Platforms (AWP):</strong> High-reach JLG Boom Lifts, electric/diesel Scissor Lifts, and articulated Man Lifts.</li>
+                <li><strong>Heavy Earthmoving Machinery (HEMM):</strong> Heavy & mini excavators, Cat 973D track loaders, front-end wheel loaders, JCB backhoes, and Bobcats (skid steer loaders).</li>
+                <li><strong>Haulage & Commercial Fleet:</strong> Heavy multi-axle Hyva tippers, high-capacity hydraulic dumpers, and industrial transit vehicles.</li>
+                <li><strong>Specialized Environmental Units:</strong> Truck-mounted Super Sucker de-silting units, industrial vacuum systems (IVC wet & dry), suction road sweepers, and ride-on scrubber driers.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 2: 800+ FLEET & CLIENT ADVANTAGES -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Fleet Scale & Value</div>
+            <h2>Fleet Strength of Over 800 Machines</h2>
+            <p class="lead-text">
+              With a diverse fleet of more than 800 heavy machines, cranes, and commercial vehicles actively working across customer sites nationwide, United Infracore guarantees prompt deployment and high operational availability.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Client Advantages & Service Reliability</h3>
+              <ul class="capability-checklist">
+                <li><strong>Capital Liability Reduction:</strong> Zero capital expenditure on heavy asset acquisition for clients.</li>
+                <li><strong>Preventive Maintenance:</strong> In-house skilled mechanics ensuring high equipment uptime and low maintenance downtime.</li>
+                <li><strong>Certified Operators:</strong> Experienced, safety-certified operators trained in rigorous industrial protocols.</li>
+                <li><strong>Flexible Deployment Terms:</strong> Short-term, long-term, and turnkey operational hiring arrangements.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 3: EQUIPMENT SUPPORT APPLICATIONS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Operational Coverage</div>
+            <h2>Equipment Support Applications</h2>
+            <div class="overview-highlight-box">
+              <h3>Supported Plant &amp; Infrastructure Zones</h3>
+              <ul class="capability-checklist">
+                <li><strong>Core Metallurgical Units:</strong> Blast furnace, steel melt shop yards, hot slag pit management, and slag processing.</li>
+                <li><strong>Material &amp; Infrastructure Projects:</strong> Raw material handling, mining and crushing, maintenance shutdowns, and infrastructure projects.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+  </main>
+
+  <Footer />
+</Layout>

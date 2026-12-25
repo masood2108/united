@@ -1,0 +1,338 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Feature from '../components/Feature.astro';
+import Footer from '../components/Footer.astro';
+
+const awards = [
+  {
+    image: "/awrd.webp",
+    badge: "Tata Steel Safety Award",
+    title: "Safety Evangelist Award",
+    recipient: "Mr. Ananta Ram Gagarai (Helper, M/s UIL)",
+    presentedBy: "Mr. T. V. Narendran, MD, Tata Steel Limited",
+    description:
+      "Mr. Ananta Ram Gagarai (Helper, M/s UIL) received the Safety Evangelist Award, Tata Steel’s highest individual safety award, from TSL MD Mr. T. V. Narendran for his outstanding contribution to workplace safety."
+  }
+];
+---
+
+<Layout 
+  title="Awards & Associations | United Infracore Limited" 
+  description="Awards, ISO certifications, safety recognitions, and institutional associations of United Infracore Limited (UIL)."
+  keywords="United Infracore Limited awards, Safety Evangelist Award, Tata Steel safety award, National Safety Council India, industrial safety awards, Jamshedpur"
+  image="/awrd.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Awards & Associations", url: "/awards-and-associations" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Awards & Associations | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span>About Us</span>
+          <span class="sep">/</span>
+          <span class="current">Awards & Associations</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Industry Recognition</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Awards & Associations</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Recognitions, institutional affiliations, and corporate safety honors achieved across India's heavy manufacturing and continuous process sectors.
+        </p>
+      </div>
+    </section>
+
+    <!-- AWARDS SHOWCASE SECTION -->
+    <section class="section awards-showcase-section">
+      <div class="container">
+        <div class="awards-list">
+          {awards.map((award) => (
+            <article class="award-feature-card reveal">
+              <div class="award-media-col">
+                <button
+                  type="button"
+                  class="award-image-trigger"
+                  data-lightbox-src={award.image}
+                  data-lightbox-alt={`${award.title} — ${award.recipient}`}
+                  aria-label={`View full image: ${award.title}`}
+                >
+                  <img
+                    src={award.image}
+                    alt={`${award.title} — ${award.recipient}`}
+                    class="award-image"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <span class="award-zoom-hint">Click to view full image</span>
+                </button>
+              </div>
+
+              <div class="award-content-col">
+                <span class="award-badge">{award.badge}</span>
+                <h2 class="award-title">{award.title}</h2>
+                <p class="award-desc">{award.description}</p>
+
+                <div class="award-meta-grid">
+                  <div class="award-meta-item">
+                    <span class="award-meta-label">Recipient</span>
+                    <span class="award-meta-value">{award.recipient}</span>
+                  </div>
+                  <div class="award-meta-item">
+                    <span class="award-meta-label">Presented By</span>
+                    <span class="award-meta-value">{award.presentedBy}</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="award-lightbox" class="award-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+      <button type="button" id="award-lightbox-close" class="award-lightbox-close" aria-label="Close image preview">&times;</button>
+      <img id="award-lightbox-img" src="" alt="" class="award-lightbox-img" />
+    </div>
+
+    <!-- OPERATIONAL STANDARDS FEATURE -->
+    <Feature />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline data-astro-rerun>
+  (function () {
+    const triggers = document.querySelectorAll('.award-image-trigger');
+    const lightbox = document.getElementById('award-lightbox');
+    const lightboxImg = document.getElementById('award-lightbox-img');
+    const closeBtn = document.getElementById('award-lightbox-close');
+
+    if (!lightbox || !lightboxImg || !closeBtn) return;
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.setAttribute('src', '');
+      document.body.style.overflow = '';
+    }
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-lightbox-src') || '';
+        const alt = btn.getAttribute('data-lightbox-alt') || '';
+        lightboxImg.setAttribute('src', src);
+        lightboxImg.setAttribute('alt', alt);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .awards-showcase-section {
+    background: #FFFFFF;
+    padding: 84px 0 104px;
+  }
+
+  .awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .award-feature-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #17245B;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(13, 25, 56, 0.05);
+  }
+
+  .award-media-col {
+    width: 100%;
+  }
+
+  .award-image-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .award-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .award-zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(13, 25, 56, 0.85);
+    color: #FFFFFF;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 3px;
+  }
+
+  .award-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .award-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #17245B;
+    background: #EFF4FF;
+    border: 1px solid #CBD5E1;
+    padding: 5px 12px;
+  }
+
+  .award-title {
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .award-desc {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #334155;
+    margin: 0;
+  }
+
+  .award-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .award-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .award-meta-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+  }
+
+  .award-meta-value {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0D1938;
+  }
+
+  .award-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(13, 25, 56, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .award-lightbox.is-open {
+    display: flex;
+  }
+
+  .award-lightbox-img {
+    max-width: 94vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .award-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(13, 25, 56, 0.8);
+    color: #FFFFFF;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .awards-showcase-section {
+      padding: 56px 0 72px;
+    }
+
+    .award-feature-card {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+const clients = [
+  { name: "TATA STEEL", sector: "Steel" },
+  { name: "TATA STEEL MINING", sector: "Mining" },
+  { name: "SAIL", sector: "Steel" },
+  { name: "JINDAL STEEL & POWER", sector: "Steel & Power" },
+  { name: "VEDANTA", sector: "Resources" },
+  { name: "BALCO", sector: "Aluminium" }
+];
+---
+
+<section class="section clients" id="clients">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <div>
+                <div class="eyebrow">
+                    Industrial Partners
+                </div>
+                <h2>
+                    Built alongside India's industrial leaders.
+                </h2>
+            </div>
+
+            <div>
+                <p>
+                    Key clients and operating facilities supported across United Infracore's operational footprint.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="client-grid">
+
+            {clients.map((c) => (
+                <div class="client-cell">
+                    <div>
+                        <strong>{c.name}</strong>
+                        <small>{c.sector}</small>
+                    </div>
+                </div>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>

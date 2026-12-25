@@ -1,0 +1,440 @@
+/* ==========================================================================
+   UNITED INFRACORE LIMITED — ENGINEERING MOTION DESIGN SYSTEM
+   Precision, Reliability, Scale & Digital Craftsmanship
+   Subtle, restrained, hardware-accelerated CSS motion
+   ========================================================================== */
+
+:root {
+  /* Easing curves: smooth industrial deceleration curves */
+  --ease-industrial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-hover: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Duration tokens - dialed to a refined, deliberate engineering pace */
+  --duration-fast: 220ms;
+  --duration-card: 280ms;
+  --duration-reveal: 750ms;
+  --duration-mask: 880ms;
+  --duration-editorial: 1000ms;
+  --duration-count: 1300ms;
+
+  /* Distance tokens */
+  --reveal-offset-y: 18px;
+  --hover-lift-y: -2px;
+  --arrow-slide-x: 4px;
+}
+
+/* ==========================================================================
+   LENIS SMOOTH SCROLL INTEGRATION
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   0. HEADER FIRST-LOAD ENTRANCE
+   ========================================================================== */
+
+#site-header {
+  animation: headerEntrance 650ms var(--ease-industrial) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes headerEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#site-header .brand,
+#site-header .navlinks .nav-item,
+#site-header .navlinks > a,
+#site-header .nav-cta,
+#site-header .mobile-toggle {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   1. GLOBAL SCROLL REVEALS
+   ========================================================================== */
+
+/* Base element reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-offset-y));
+  transition:
+    opacity var(--duration-reveal) var(--ease-industrial),
+    transform var(--duration-reveal) var(--ease-industrial);
+  will-change: opacity, transform;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Group reveals with subtle cascading stagger */
+.reveal-group > * {
+  opacity: 0;
+  transform: translateY(var(--reveal-offset-y));
+  transition:
+    opacity var(--duration-reveal) var(--ease-industrial),
+    transform var(--duration-reveal) var(--ease-industrial);
+  will-change: opacity, transform;
+}
+
+.reveal-group.is-revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-group.is-revealed > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-group.is-revealed > *:nth-child(2) { transition-delay: 60ms; }
+.reveal-group.is-revealed > *:nth-child(3) { transition-delay: 120ms; }
+.reveal-group.is-revealed > *:nth-child(4) { transition-delay: 180ms; }
+.reveal-group.is-revealed > *:nth-child(5) { transition-delay: 240ms; }
+.reveal-group.is-revealed > *:nth-child(6) { transition-delay: 300ms; }
+.reveal-group.is-revealed > *:nth-child(7) { transition-delay: 360ms; }
+.reveal-group.is-revealed > *:nth-child(8) { transition-delay: 420ms; }
+.reveal-group.is-revealed > *:nth-child(9) { transition-delay: 480ms; }
+.reveal-group.is-revealed > *:nth-child(10) { transition-delay: 540ms; }
+.reveal-group.is-revealed > *:nth-child(11) { transition-delay: 600ms; }
+.reveal-group.is-revealed > *:nth-child(12) { transition-delay: 660ms; }
+
+
+/* Explicit stagger delay helper classes */
+.delay-1 { transition-delay: 80ms !important; }
+.delay-2 { transition-delay: 160ms !important; }
+.delay-3 { transition-delay: 240ms !important; }
+.delay-4 { transition-delay: 320ms !important; }
+.delay-5 { transition-delay: 400ms !important; }
+
+/* ==========================================================================
+   2. MAJOR HEADING REVEALS (MASKED TEXT)
+   ========================================================================== */
+
+.text-reveal-wrap {
+  display: block;
+  overflow: hidden;
+  line-height: 1.15;
+  padding-bottom: 2px;
+}
+
+.text-reveal-line {
+  display: block;
+  transform: translateY(105%);
+  transition: transform var(--duration-mask) var(--ease-industrial);
+  will-change: transform;
+}
+
+.is-revealed .text-reveal-line,
+.text-reveal-line.is-revealed {
+  transform: translateY(0%);
+}
+
+.text-reveal-wrap:nth-child(2) .text-reveal-line {
+  transition-delay: 80ms;
+}
+
+.text-reveal-wrap:nth-child(3) .text-reveal-line {
+  transition-delay: 160ms;
+}
+
+/* ==========================================================================
+   3. EDITORIAL IMAGE REVEALS (CLIPPING / MASKING)
+   ========================================================================== */
+
+.image-reveal {
+  overflow: hidden;
+  position: relative;
+}
+
+.image-reveal img,
+.image-reveal picture {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--duration-editorial) var(--ease-industrial);
+  will-change: clip-path;
+}
+
+.image-reveal.is-revealed img,
+.image-reveal.is-revealed picture,
+.is-revealed .image-reveal img,
+.is-revealed .image-reveal picture {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ==========================================================================
+   4. HERO MOTION (CINEMATIC & RESTRAINED)
+   ========================================================================== */
+
+img.hero-cinematic {
+  animation: heroSubtleScale 16s var(--ease-in-out-smooth) infinite alternate;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+video.hero-cinematic {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+@keyframes heroSubtleScale {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+/* ==========================================================================
+   5. BUTTON MICRO-INTERACTIONS (PRECISION ARROW SLIDE)
+   ========================================================================== */
+
+.btn,
+.btn-hero-primary,
+.btn-hero-secondary,
+.btn-navy-outline,
+.services-view-all-btn,
+.cta-enquiry-btn,
+.why-uil-link {
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-hover);
+}
+
+/* Arrow micro-translation on hover */
+.btn .btn-icon svg,
+.btn-hero-primary .btn-icon svg,
+.btn-hero-secondary .btn-icon svg,
+.btn-navy-outline .btn-icon svg,
+.services-view-all-btn .btn-arrow,
+.why-uil-link .why-uil-arrow {
+  transition: transform var(--duration-fast) var(--ease-industrial);
+  will-change: transform;
+}
+
+.btn:hover .btn-icon svg,
+.btn-hero-primary:hover .btn-icon svg,
+.btn-hero-secondary:hover .btn-icon svg,
+.btn-navy-outline:hover .btn-icon svg,
+.services-view-all-btn:hover .btn-arrow,
+.why-uil-link:hover .why-uil-arrow {
+  transform: translateX(var(--arrow-slide-x));
+}
+
+/* Diagonal arrow for CTA Enquiry */
+.cta-enquiry-btn .cta-arrow-icon {
+  transition: transform var(--duration-fast) var(--ease-industrial);
+  will-change: transform;
+}
+
+.cta-enquiry-btn:hover .cta-arrow-icon {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================================================
+   6. CARDS (ENGINEERED HOVER INTERACTIONS)
+   ========================================================================== */
+
+.matrix-cell,
+.fleet-card,
+.cert-card-v2,
+.why-uil-card,
+.ov-metric-card,
+.credential-item,
+.sidebar-card,
+.service-feature-card,
+.spec-box {
+  transition:
+    transform var(--duration-card) var(--ease-industrial),
+    border-color var(--duration-card) ease,
+    box-shadow var(--duration-card) ease,
+    background-color var(--duration-card) ease;
+  will-change: transform;
+}
+
+.matrix-cell:hover,
+.fleet-card:hover,
+.cert-card-v2:hover,
+.why-uil-card:hover {
+  transform: translateY(var(--hover-lift-y));
+}
+
+/* Services Matrix Hover Polish */
+.matrix-cell .matrix-arrow svg {
+  transition: transform var(--duration-fast) var(--ease-industrial);
+}
+
+.matrix-cell:hover .matrix-arrow svg {
+  transform: translateX(4px);
+}
+
+.matrix-cell:hover .matrix-icon-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.08);
+}
+
+/* Why UIL Card Icon Hover Tone */
+.why-uil-card .why-uil-icon-wrap {
+  transition: transform var(--duration-fast) var(--ease-industrial), background-color var(--duration-fast) ease;
+}
+
+.why-uil-card:hover .why-uil-icon-wrap {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   7. ACCREDITATIONS & TECHNICAL FLOW
+   ========================================================================== */
+
+.cert-card-v2 .cert-banner-bg {
+  transition: transform 600ms var(--ease-industrial);
+}
+
+.cert-card-v2:hover .cert-banner-bg {
+  transform: scale(1.03);
+}
+
+
+
+/* ==========================================================================
+   8. NAVIGATION MOTION POLISH
+   ========================================================================== */
+
+/* Desktop Dropdown Clean Animation */
+.dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 180ms var(--ease-industrial),
+    transform 180ms var(--ease-industrial),
+    visibility 180ms var(--ease-industrial);
+}
+
+.nav-item:hover .dropdown-menu,
+.nav-item:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Mobile Navigation Items Stagger */
+.mobile-drawer.is-open .mobile-menu-nav > * {
+  opacity: 0;
+  transform: translateX(12px);
+  animation: mobileNavFadeIn 350ms var(--ease-industrial) forwards;
+}
+
+.mobile-drawer.is-open .mobile-menu-nav > *:nth-child(1) { animation-delay: 60ms; }
+.mobile-drawer.is-open .mobile-menu-nav > *:nth-child(2) { animation-delay: 110ms; }
+.mobile-drawer.is-open .mobile-menu-nav > *:nth-child(3) { animation-delay: 160ms; }
+.mobile-drawer.is-open .mobile-menu-nav > *:nth-child(4) { animation-delay: 210ms; }
+.mobile-drawer.is-open .mobile-menu-nav > *:nth-child(5) { animation-delay: 260ms; }
+
+@keyframes mobileNavFadeIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   9. ASTRO VIEW TRANSITIONS / PAGE TRANSITIONS
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-industrial);
+  mix-blend-mode: normal;
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+  animation-name: pageFadeOut;
+}
+
+::view-transition-new(root) {
+  animation-name: pageFadeIn;
+}
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   10. ACCESSIBILITY: PREFERS-REDUCED-MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-group > *,
+  .text-reveal-line,
+  .image-reveal img,
+  .image-reveal picture,
+  .cta-workflow-list li {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .hero-cinematic {
+    animation: none !important;
+  }
+}

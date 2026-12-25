@@ -1,0 +1,75 @@
+---
+const capabilities = [
+  {
+    num: "01",
+    title: "Steel & Metal",
+    desc: "Operational and maintenance support across demanding steel plant environments.",
+    spec: "Blast furnaces, rolling mills, melt shops"
+  },
+  {
+    num: "02",
+    title: "Mining & Minerals",
+    desc: "Heavy equipment, material logistics and process support services for material-intensive extraction sites.",
+    spec: "Crushing plants, beneficiation, overburden movement"
+  },
+  {
+    num: "03",
+    title: "Cement & Power",
+    desc: "Reliable support services built around continuous thermal and industrial production cycles.",
+    spec: "Kiln maintenance, coal handling, ash management"
+  },
+  {
+    num: "04",
+    title: "Environment",
+    desc: "Mechanized housekeeping, dust control and industrial residue recovery solutions.",
+    spec: "Slag valorization, fugitive dust management"
+  }
+];
+---
+
+<section class="section capabilities" id="capabilities">
+
+    <div class="container cap-grid">
+
+        <div class="cap-intro">
+
+            <div class="eyebrow">
+                Operational Capabilities
+            </div>
+
+            <h2>
+                Built around the realities of heavy industry.
+            </h2>
+
+            <p class="cap-copy">
+                People, machines and process expertise brought together for demanding industrial environments. The visual system deliberately uses structured grids, technical specifications and restrained engineering materials rather than generic rounded corporate cards.
+            </p>
+
+            <a class="btn btn-outline-dark" href="#contact">
+                Discuss a project
+                <span class="btn-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" stroke-width="2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M6 19L19 6M19 6V18.5M19 6H6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </a>
+
+        </div>
+
+        <div class="cap-cards">
+
+            {capabilities.map((cap) => (
+                <article class="cap-card">
+                    <div class="cap-header">
+                        <span class="cap-number">{cap.num}</span>
+                    </div>
+                    <h3>{cap.title}</h3>
+                    <p>{cap.desc}</p>
+                </article>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>

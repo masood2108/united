@@ -1,0 +1,184 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
+import CTA from '../../components/CTA.astro';
+import Footer from '../../components/Footer.astro';
+
+const processSolutionsImages = [
+  {
+    src: "/services/Complete Industrial Solutions for Process Management/Industrial-Solution.webp",
+    caption: "Complete Industrial Solutions for Process Management & Plant Execution",
+    alt: "Industrial Solutions for Process Management"
+  },
+  {
+    src: "/services/Complete Industrial Solutions for Process Management/Mechanized-road-sweeping-and-pollution-control-and-road-washing-equipment.webp",
+    caption: "Mechanized Road Sweeping, Dust Suppression & Pollution Control Equipment",
+    alt: "Mechanized Road Sweeping and Washing"
+  }
+];
+const siteUrl = (Astro.site?.origin || 'https://unitedinfracore.com').replace(/\/+$/, '');
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Hot Slag Handling, Scrap & Metal Recovery",
+  "serviceType": "Slag Management and Metal Recovery",
+  "provider": { "@type": "Corporation", "name": "United Infracore Limited", "url": siteUrl },
+  "areaServed": "IN",
+  "url": `${siteUrl}/services/process-management-solutions`,
+  "image": `${siteUrl}/services/Complete%20Industrial%20Solutions%20for%20Process%20Management/Industrial-Solution.webp`,
+  "description": "Hot slag pit management, scrap yard lancing and magnet recovery, controlled slag cooling, and solid waste valorization."
+};
+---
+
+<Layout 
+  title="Hot Slag Handling & Metal Recovery | United Infracore Limited" 
+  description="Turnkey hot slag pit management, scrap yard lancing with magnet cranes, controlled slag cooling, drop-ball breaking, and zero solid waste valorization."
+  keywords="hot slag handling, metal recovery, scrap yard management, IBMD operations, slag pit management, drop ball slag breaking, solid waste valorization, United Infracore Limited"
+  image="/services/Complete Industrial Solutions for Process Management/Industrial-Solution.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/#services" },
+    { name: "Hot Slag Handling & Metal Recovery", url: "/services/process-management-solutions" }
+  ]}
+  schema={serviceSchema}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <a href="/#services">Services</a>
+          <span class="sep">/</span>
+          <span class="current">Industrial Solutions for Process Management</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Service 03</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Complete Industrial Solutions for Process Management</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Comprehensive scrap yard collection, processing, and recycling, paired with environmental solid waste management and mechanized dust control.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN SERVICE CONTENT -->
+    <section class="section overview-body-section">
+      <div class="container overview-body-grid">
+
+        <!-- SIDEBAR (LEFT) -->
+        <aside class="overview-sidebar reveal">
+          <div class="sidebar-card">
+            <span class="sidebar-tag">Summary</span>
+            <h4>Service Highlights</h4>
+            <div class="sidebar-divider"></div>
+            <ul class="sidebar-specs">
+              <li><strong>Scrap Handling:</strong> Collection, processing & dispatch to clients and departments</li>
+              <li><strong>Equipment Fleet:</strong> Magnet-attached cranes, Bobcats, backhoe loaders, processing machines</li>
+              <li><strong>Recycling Benefit:</strong> Processed scrap reused in melting shops, reducing waste</li>
+              <li><strong>Environment Control:</strong> Mechanized road sweeping, road washing & sprinkling</li>
+              <li><strong>Pollution Equipment:</strong> Mist canons & road sprinkler machines (SPCB compliant)</li>
+              <li><strong>Ultimate Goal:</strong> Zero solid waste from the plant</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-cta-card">
+            <h4>Inquire About This Service</h4>
+            <p>Connect with our team for scrap yard management and environmental plant solutions.</p>
+            <a href="/contact" class="sidebar-cta-btn">
+              Contact Us
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT (RIGHT) -->
+        <div class="overview-main-copy reveal delay-2">
+
+          <!-- INTERACTIVE GALLERY CAROUSEL -->
+          <ServiceGallery 
+            images={processSolutionsImages} 
+            title="Process Operations & Environmental Fleet"
+            eyebrow="On-Site Visual Gallery"
+            id="process-gallery"
+          />
+
+          <!-- SECTION 1: SCRAP YARD MANAGEMENT & INDUSTRIAL BY-PRODUCT DIVISION (IBMD) -->
+          <div>
+            <div class="eyebrow">Process Section 01</div>
+            <h2>Scrap Yard Management & IBMD Operations</h2>
+            <p class="lead-text">
+              We provide turnkey solutions for the collection, oxygen lancing, processing, and dispatch of heavy scrap and metal by-products across major continuous metallurgical facilities.
+            </p>
+            
+            <div class="overview-highlight-box">
+              <h3>Industrial By-Product Management Division (IBMD) Scope</h3>
+              <ul class="capability-checklist">
+                <li><strong>Scrap Lancing & Magnet Handling:</strong> Heavy scrap lancing, shearing, and loading using high-power electro-magnetic cranes.</li>
+                <li><strong>SMS Slag Yard Operations:</strong> Dozing, heaping, and area development across Steel Melting Shop slag yards.</li>
+                <li><strong>Steel Jam Logistics:</strong> Loading and prompt dispatch of solidified steel jams and heavy metallics.</li>
+                <li><strong>Pooled Iron Processing & Sizing:</strong> Mechanical breaking, magnetic separation, and sizing of demetallized slag fractions for aggregate marketing.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 2: CONTROLLED SLAG COOLING & ZERO-WASTE SOLID WASTE PROCESSING -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Process Section 02</div>
+            <h2>Controlled Slag Cooling & Solid Waste Valorization</h2>
+            <p class="lead-text">
+              Our environmental and by-product processing units are engineered to minimize ecological impact, driving major steel plants toward zero solid waste discharge.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Environmental Management & Slag Processing</h3>
+              <ul class="capability-checklist">
+                <li><strong>Controlled Slag Cooling:</strong> Enclosed water-cooling technology that captures steam and prevents particulate emissions into the atmosphere.</li>
+                <li><strong>Slag Pit Management:</strong> Breaking, excavating, and transit of cooled slag from pits and lagoons using specialized heavy excavators.</li>
+                <li><strong>LD Sludge & Mix Breeze Processing:</strong> Drying wet LD sludge, screening BF ESP and flue dust, and blending with rough breeze for sinter base mix.</li>
+                <li><strong>0–80 mm LD Slag Marketing:</strong> Weathering, crushing, and sizing slag fractions for sustainable civil and road construction aggregates.</li>
+                <li><strong>Pollution & Dust Suppression:</strong> High-throw mist canons, automated road washing, and water sprinkler trucks conforming to SPCB standards.</li>
+              </ul>
+            </div>
+
+            <p style="margin-top: 20px;">
+              <strong>Management Objective:</strong> Maximize metal recovery rates and achieve zero solid waste discharge across all client operations.
+            </p>
+          </div>
+
+          <!-- SECTION 3: INSIDE THE SLAG YARD & RECOVERY SEQUENCE -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Process Section 03</div>
+            <h2>Inside the Slag Yard &amp; Recovery Sequence</h2>
+            <p class="lead-text">
+              Hot slag is cooled and shifted to the yard where excavators, dozers and drop-ball equipment break and sort material for metal recovery and return to the steel melt shop.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Recovery Sequence &amp; Yard Activities</h3>
+              <ul class="capability-checklist">
+                <li><strong>Recovery Sequence:</strong> End-to-end execution across Collect &rarr; Handle &rarr; Recover &rarr; Process &rarr; Reuse.</li>
+                <li><strong>Slag Yard Operations:</strong> Yard haulage, excavation, loading and shifting, dozer support, yard clearance, and slag breaking with drop-ball equipment.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+  </main>
+
+  <Footer />
+</Layout>

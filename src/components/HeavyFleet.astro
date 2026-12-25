@@ -1,0 +1,87 @@
+---
+// HeavyFleet.astro - High-Capacity Specialized Equipment Fleet & Technology (Slides 6, 23, 24, 31)
+const equipmentList = [
+  {
+    category: "Deep Vacuum Extraction",
+    name: "Super Sucker & IVC Vacuum Units",
+    subtitle: "High-Power Wet & Dry Industrial Suction",
+    specs: ["Truck-Mounted Deep De-Silting", "Heavy Spillage Recovery", "Underground Pit & Drain Cleaning"],
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`
+  },
+  {
+    category: "Scrap & Metal Handling",
+    name: "Liebherr Handlers & Magnet Cranes",
+    subtitle: "Heavy Industrial Material Processing",
+    specs: ["Electro-Magnetic Sorting", "Scrap Yard Processing & Lancing", "Wheel-Mounted Telescopic Cranes"],
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+  },
+  {
+    category: "High-Elevation Maintenance",
+    name: "Aerial Work Platforms (AWP)",
+    subtitle: "Precision Access for High-Rise Structures",
+    specs: ["JLG Articulated Boom Lifts", "Self-Propelled Scissor Lifts", "High-Reach Pipe & Conveyor Access"],
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 10h6"/><path d="M9 14h6"/><path d="M9 18h6"/></svg>`
+  },
+  {
+    category: "Mineral & Slag Recovery",
+    name: "Mobile Crushing & Screening Plants",
+    subtitle: "Circular Metal Recovery & Aggregates",
+    specs: ["Double Deck Screens (+35mm / +10mm)", "0-80mm Slag Weathering & Sizing", "Dematerialized Slag Marketing"],
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>`
+  }
+];
+---
+
+<section class="section heavy-fleet-section" id="fleet" aria-label="Specialized Heavy Machinery Fleet">
+  <div class="container">
+    <div class="fleet-header">
+      <div class="fleet-header-left reveal">
+        <div class="eyebrow">Advanced Industrial Fleet</div>
+        <h2>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Heavy equipment power.</span></span>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Engineered for precision.</span></span>
+        </h2>
+      </div>
+      <div class="fleet-header-right reveal delay-2">
+        <p class="fleet-lead">
+          Backed by an active operational fleet of over 2,000+ specialized machines, UIL deploys state-of-the-art heavy engineering assets to guarantee zero downtime inside integrated manufacturing facilities.
+        </p>
+        <a href="/services/heavy-equipment-hiring" class="btn btn-navy-outline">
+          Explore Equipment Hiring
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" stroke-width="2" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="fleet-grid reveal-group delay-3">
+      {equipmentList.map((item) => (
+        <div class="fleet-card">
+          <div class="fleet-card-top">
+            <div class="fleet-icon-box" set:html={item.icon}></div>
+            <span class="fleet-category">{item.category}</span>
+          </div>
+
+          <h3 class="fleet-title">{item.name}</h3>
+          <div class="fleet-subtitle">{item.subtitle}</div>
+
+          <div class="fleet-specs-divider"></div>
+
+          <ul class="fleet-specs-list" role="list">
+            {item.specs.map((spec) => (
+              <li class="fleet-spec-item" role="listitem">
+                <svg class="spec-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>{spec}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,392 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import CTA from '../../components/CTA.astro';
+import Footer from '../../components/Footer.astro';
+
+const siteUrl = (Astro.site?.origin || 'https://unitedinfracore.com').replace(/\/+$/, '');
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Manpower & Industrial Support (Value Added Services)",
+  "serviceType": "Fabrication, Safety Training & Plant Shutdown Management",
+  "provider": { "@type": "Corporation", "name": "United Infracore Limited", "url": siteUrl },
+  "areaServed": "IN",
+  "url": `${siteUrl}/services/value-added-services`,
+  "image": `${siteUrl}/services/Value%20Added%20Services/Fabrication%20and%20Erection.webp`,
+  "description": "Skilled manpower, heavy fabrication and erection, National Safety Council safety training & audits, and plant shutdown turnaround management."
+};
+---
+
+<Layout 
+  title="Manpower & Industrial Support | United Infracore Limited" 
+  description="Value added industrial services including heavy fabrication & erection, workplace safety training & audits, and scheduled plant shutdown management."
+  keywords="manpower industrial support, value added services, fabrication and erection, safety training and audit, plant shutdown management, turnaround services, United Infracore Limited"
+  image="/services/Value Added Services/Fabrication and Erection.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/#services" },
+    { name: "Manpower & Industrial Support", url: "/services/value-added-services" }
+  ]}
+  schema={serviceSchema}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <a href="/#services">Services</a>
+          <span class="sep">/</span>
+          <span class="current">Value Added Services</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Service 06</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Value Added Services</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Specialized solutions across fabrication & site erection, continuous workforce safety training and audits, and plant shutdown management.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN SERVICE CONTENT -->
+    <section class="section overview-body-section">
+      <div class="container overview-body-grid">
+
+        <!-- SIDEBAR (LEFT) -->
+        <aside class="overview-sidebar reveal">
+          <div class="sidebar-card">
+            <span class="sidebar-tag">Summary</span>
+            <h4>Service Highlights</h4>
+            <div class="sidebar-divider"></div>
+            <ul class="sidebar-specs">
+              <li><strong>Sub-Part A:</strong> Fabrication & Erection Services (Pressure vessels, pipe work, structural)</li>
+              <li><strong>Sub-Part B:</strong> Safety Training & Audit Services (Preventive tactics, audits, campaigns, PPE)</li>
+              <li><strong>Sub-Part C:</strong> Shut Down Management & Services (Heat exchanger retubing, pressure testing, welding, skilled manpower)</li>
+              <li><strong>Visuals:</strong> Value Added Services Glimpses (3 on-site images)</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-cta-card">
+            <h4>Inquire About Value Added Services</h4>
+            <p>Connect with our team to discuss fabrication, safety training, or plant shutdown services.</p>
+            <a href="/contact" class="sidebar-cta-btn">
+              Contact Us
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT (RIGHT) -->
+        <div class="overview-main-copy reveal delay-2">
+
+          <!-- SUB-PART A: FABRICATION AND ERECTION SERVICES -->
+          <div class="service-subpart-block">
+            <div class="service-image-wrap">
+              <img 
+                src="/services/Value Added Services/Fabrication and Erection.webp" 
+                alt="Fabrication and Erection Services"
+                class="subpart-img"
+              />
+            </div>
+
+            <div class="subpart-content">
+              <div class="eyebrow">Sub-Part A</div>
+              <h2>Fabrication and Erection Services</h2>
+              <p class="lead-text">
+                We deliver heavy fabrication and on-site erection services for integrated steel, metal, and process plants adhering to rigorous quality and safety benchmarks:
+              </p>
+
+              <div class="overview-highlight-box">
+                <h3>Fabrication & Engineering Scope</h3>
+                <ul class="capability-checklist">
+                  <li><strong>Pressure Vessels:</strong> Certified fabrication, assembly, and testing of industrial pressure vessels.</li>
+                  <li><strong>High-Pressure Pipe Work:</strong> Precision piping layout, fitting, and certified high-pressure line welding.</li>
+                  <li><strong>Structural Work:</strong> Heavy industrial structural fabrication, girder placement, and high-elevation erection.</li>
+                  <li><strong>Site Erection:</strong> Turnkey equipment assembly, chute installations, and mechanical integrations.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PART B: SAFETY TRAINING AND AUDIT SERVICES -->
+          <div class="service-subpart-block" style="margin-top: 54px;">
+            <div class="service-image-wrap">
+              <img 
+                src="/services/Value Added Services/safety training and audit services.webp" 
+                alt="Safety Training and Audit Services"
+                class="subpart-img"
+              />
+            </div>
+
+            <div class="subpart-content">
+              <div class="eyebrow">Sub-Part B</div>
+              <h2>Safety Training and Audit Services</h2>
+              <p class="lead-text">
+                As an accredited Member of the National Safety Council of India, we drive an uncompromised zero-incident safety culture across all client operating sites through continuous training and strict audit governance:
+              </p>
+
+              <div class="overview-highlight-box">
+                <h3>Institutional Safety Initiatives & Protocols</h3>
+                <ul class="capability-checklist">
+                  <li><strong>S.O.P. & Hands-on Training:</strong> Standard Operating Procedure workshops and mandatory on-site safety drills.</li>
+                  <li><strong>Equipment Health Checkups:</strong> Pre-shift mechanical health inspections and rigorous preventive maintenance logs.</li>
+                  <li><strong>Workmen & Family Counseling:</strong> Safety counseling programs extending awareness to workmen and their families.</li>
+                  <li><strong>Compliance & Safety Governance:</strong> Regular Safety Committee meetings, suggestion registers, and random alcohol screening.</li>
+                  <li><strong>Safety Campaigns:</strong> Active celebration of National Safety Day/Week, Fire Service Week, and interactive safety quiz competitions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PART C: SHUT DOWN MANAGEMENT AND SERVICES -->
+          <div class="service-subpart-block" style="margin-top: 54px;">
+            <div class="service-image-wrap">
+              <img 
+                src="/services/Value Added Services/shutdown mgmt.webp" 
+                alt="Shut Down Management and Services"
+                class="subpart-img"
+              />
+            </div>
+
+            <div class="subpart-content">
+              <div class="eyebrow">Sub-Part C</div>
+              <h2>Shut Down Management and Services</h2>
+              <p class="lead-text">
+                Scheduled plant turnarounds and emergency shutdowns are executed with maximum speed and precision to minimize downtime and restore peak equipment effectiveness:
+              </p>
+
+              <div class="overview-highlight-box">
+                <h3>Turnaround & Shutdown Deliverables</h3>
+                <ul class="capability-checklist">
+                  <li><strong>Heat Exchanger Retubing & Refurbishment:</strong> Complete retubing, tube bundle extraction, cleaning, and pressure re-commissioning.</li>
+                  <li><strong>Hydrostatic & Pressure Testing:</strong> Rigorous non-destructive testing (NDT) and hydrostatic pressure certifications.</li>
+                  <li><strong>Specialized Metallurgy Welding:</strong> Certified welding of high-grade ferrous and non-ferrous alloy assemblies.</li>
+                  <li><strong>Skilled 24/7 Manpower Supply:</strong> Immediate mobilization of certified welders, riggers, fitters, and technical supervisors.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- VALUE ADDED SERVICES GLIMPSES GALLERY (3 IMAGES) -->
+          <div class="glimpses-section" style="margin-top: 60px;">
+            <div class="eyebrow">Visual Gallery</div>
+            <h2>Value Added Services Glimpses</h2>
+
+            <div class="glimpses-grid">
+              
+              <!-- GLIMPSE 1 -->
+              <div class="glimpse-card">
+                <div class="glimpse-image-slot">
+                  <img 
+                    src="/services/Value Added Services/Glimps Visual Gallery/glimps1.webp" 
+                    alt="Manually Flume Tunnel cleaning in Shutdown at Caster plant"
+                  />
+                </div>
+                <div class="glimpse-content">
+                  <p class="glimpse-caption">Manually Flume Tunnel cleaning in Shutdown at Caster plant</p>
+                </div>
+              </div>
+
+              <!-- GLIMPSE 2 -->
+              <div class="glimpse-card">
+                <div class="glimpse-image-slot">
+                  <img 
+                    src="/services/Value Added Services/Glimps Visual Gallery/glimps2.webp" 
+                    alt="Shutdown operations at Blast furnace"
+                  />
+                </div>
+                <div class="glimpse-content">
+                  <p class="glimpse-caption">Shutdown operations at Blast furnace</p>
+                </div>
+              </div>
+
+              <!-- GLIMPSE 3 -->
+              <div class="glimpse-card">
+                <div class="glimpse-image-slot">
+                  <img 
+                    src="/services/Value Added Services/Glimps Visual Gallery/glimps3.webp" 
+                    alt="Shutdown operations at Blast furnace"
+                  />
+                </div>
+                <div class="glimpse-content">
+                  <p class="glimpse-caption">Shutdown operations at Blast furnace</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .service-subpart-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .service-image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0B1220;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(13, 25, 56, 0.04);
+  }
+
+  .subpart-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .service-image-wrap:hover .subpart-img {
+    transform: scale(1.02);
+  }
+
+  .subpart-content h2 {
+    margin: 8px 0 16px;
+    font-size: clamp(22px, 3.5vw, 28px);
+    color: #0D1938;
+  }
+
+  .glimpses-section h2 {
+    margin: 8px 0 24px;
+    font-size: 26px;
+    color: #0D1938;
+  }
+
+  .glimpses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .glimpse-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(13, 25, 56, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .glimpse-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(13, 25, 56, 0.08);
+  }
+
+  .glimpse-image-slot {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #0B1220;
+  }
+
+  .glimpse-image-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .glimpse-card:hover .glimpse-image-slot img {
+    transform: scale(1.04);
+  }
+
+  .glimpse-content {
+    padding: 16px 18px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .glimpse-caption {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #0D1938;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .service-subpart-block {
+      gap: 16px;
+    }
+
+    .service-subpart-block + .service-subpart-block,
+    .glimpses-section {
+      margin-top: 36px !important;
+    }
+
+    .service-image-wrap {
+      border-radius: 6px;
+      aspect-ratio: 16 / 10;
+    }
+
+    .subpart-content h2 {
+      font-size: clamp(20px, 5.2vw, 25px);
+      margin: 6px 0 12px;
+    }
+
+    .glimpses-section h2 {
+      font-size: 22px;
+      margin: 6px 0 18px;
+    }
+
+    .glimpses-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .glimpse-card {
+      border-radius: 6px;
+    }
+
+    .glimpse-image-slot {
+      aspect-ratio: 16 / 10;
+    }
+
+    .glimpse-content {
+      padding: 14px 16px;
+    }
+
+    .glimpse-caption {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .service-image-wrap {
+      aspect-ratio: 4 / 3;
+    }
+
+    .glimpse-image-slot {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

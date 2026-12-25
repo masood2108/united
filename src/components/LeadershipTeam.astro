@@ -1,0 +1,498 @@
+---
+interface TeamMember {
+  name: string;
+  role: string;
+  experience?: string;
+  image: string;
+  category: 'executive' | 'operations' | 'management';
+  paragraphs: string[];
+}
+
+const teamMembers: TeamMember[] = [
+  {
+    name: "Mr. Kishan Sonthalia",
+    role: "Managing Director",
+    experience: "Founder & Strategic Leadership",
+    image: "/Team/kishan.webp",
+    category: "executive",
+    paragraphs: [
+      "Incepted in 2015 by The United Group of Companies, led by Mr. Dinesh Sonthalia and Mr. Kishan Sonthalia, United Infracore Limited has grown into one of India's foremost integrated industrial solutions and logistics partners.",
+      "With a broad forward-looking vision and commitment to nation-building, Mr. Kishan Sonthalia guides UIL's strategic expansion, fostering a culture of safety, technological innovation, and sustainable empowerment across India's core heavy industries."
+    ]
+  },
+  {
+    name: "Mr. Anil Kumar Lal",
+    role: "Executive Director",
+    experience: "30+ Years Experience",
+    image: "/Team/AK Lal.webp",
+    category: "executive",
+    paragraphs: [
+      "With over 30 years of experience in the Metal & Mining industry, Mr. Anil Kumar Lal brings extensive expertise in operations, Plant & Machinery, Crushing & Screening Units, and Mining Operations.",
+      "Associated with United Infracore Limited (UIL) since 2021, he draws on his strong technical and operational experience to lead key units, guide teams, and strengthen operational efficiency across the organization.",
+      "Currently serving as Executive Director, Mr. Lal plays an important role in overseeing UIL’s operations and supporting its broader business objectives. His practical industry knowledge and leadership continue to contribute to the organization’s operational capabilities and long-term growth."
+    ]
+  },
+  {
+    name: "Mr. Shashi Bhushan Tiwari",
+    role: "Chief Financial Officer (CFO)",
+    experience: "15+ Years at UIL",
+    image: "/Team/Shashi.webp",
+    category: "executive",
+    paragraphs: [
+      "With over 15 years at United Infracore Limited (UIL), Mr. Shashi Bhushan Tiwari brings extensive experience and a deep understanding of the company’s financial operations.",
+      "As Chief Financial Officer and a member of the Senior Management Team, he oversees key areas including financial planning, budgeting, compliance, reporting, and financial management. His structured approach and strong understanding of the business have contributed to strengthening UIL’s financial processes and supporting informed decision-making.",
+      "With his experience and long-standing association with UIL, Mr. Tiwari continues to play an important role in maintaining financial discipline and supporting the company’s sustainable growth."
+    ]
+  },
+  {
+    name: "Mr. Siddharth Acharya",
+    role: "Site Head – Odisha",
+    experience: "18+ Years Experience",
+    image: "/Team/Siddhart.webp",
+    category: "operations",
+    paragraphs: [
+      "With over 18 years of experience in the Crushing & Screening industry, Mr. Siddharth Acharya brings extensive expertise in operations, maintenance, plant & machinery, crushing & screening units, and mining operations.",
+      "Having built his professional journey with United Infracore Limited (UIL), his hands-on experience and strong technical understanding have enabled him to effectively lead teams and manage complex industrial operations.",
+      "Currently leading UIL’s Odisha site, Mr. Acharya oversees overall site operations, with a focus on efficient coordination, operational performance, and smooth functioning across teams. His long-standing association with UIL reflects his commitment to operational excellence and the organization’s continued growth."
+    ]
+  },
+  {
+    name: "Mr. Vivek Jain",
+    role: "Operations Head",
+    experience: "20+ Years Experience",
+    image: "/Team/Vivek Jain.webp",
+    category: "operations",
+    paragraphs: [
+      "With over 20 years of experience in the Crushing & Screening industry, Mr. Vivek Jain brings extensive expertise in operations, maintenance, Plant & Machinery, Crushing & Screening Units, and Mining Operations.",
+      "Having built his professional journey with United Infracore Limited (UIL), his hands-on industry experience and strong operational understanding have enabled him to effectively manage complex operations and lead teams across key functions.",
+      "Currently leading some of UIL’s major operations, Mr. Jain plays an important role in ensuring operational efficiency, effective coordination, and smooth functioning across sites. His experience and long-standing association with UIL continue to contribute to the organization’s operational capabilities and growth."
+    ]
+  },
+  {
+    name: "Mr. Venu Gopala Naidu Allu",
+    role: "Head – Operations & Projects",
+    experience: "24+ Years Experience",
+    image: "/Team/Allu Naidu.webp",
+    category: "operations",
+    paragraphs: [
+      "With over 24 years of experience in manufacturing operations and project management, Mr. Venu Gopala Naidu Allu brings extensive expertise in operational excellence, strategic execution, and leadership.",
+      "His academic credentials include a B.Tech and M.Tech in Metallurgy, an MBA in Finance, and a PG Diploma in Fire & Safety Engineering. He is also currently pursuing a Ph.D. in Metallurgy.",
+      "Throughout his career, he has led large-scale operations and projects, with a strong focus on performance, sustainability, operational discipline, and team development. His experience in managing complex operations and driving performance strengthens UIL’s leadership capabilities and supports the organization’s continued growth."
+    ]
+  },
+  {
+    name: "Priyanka",
+    role: "HR Manager",
+    experience: "Nearly a Decade in HR",
+    image: "/Team/Priyanka.webp",
+    category: "management",
+    paragraphs: [
+      "With nearly a decade of experience in Human Resources, Priyanka brings comprehensive expertise across HR operations, payroll, statutory compliance, workforce management, employee relations, recruitment, and performance management.",
+      "In her role as HR Manager, she manages HR functions across multiple industrial and project locations, working closely with employees, contractors, senior management, finance teams, and client organizations. A key focus of her work has been bringing greater structure, transparency, and accountability to HR operations through streamlined processes, policies, SOPs, and effective workforce systems.",
+      "With a people-focused yet process-driven approach, Priyanka aims to strengthen employee experience while supporting organizational efficiency and growth. Her professional approach is guided by integrity, empathy, continuous learning, and accountability."
+    ]
+  }
+];
+---
+
+<section class="section leadership-team-section" id="leadership-team">
+  <div class="container">
+    <div class="team-header reveal">
+      <div class="eyebrow">Key People & Leadership</div>
+      <h2>
+        <span class="text-reveal-wrap"><span class="text-reveal-line">The Minds Driving Industrial Excellence</span></span>
+      </h2>
+      <p class="team-header-sub">
+        A seasoned leadership team bringing together decades of specialized domain expertise across metallurgy, continuous plant operations, financial governance, and large-scale execution across India.
+      </p>
+    </div>
+
+    <!-- TEAM MEMBERS CRISSCROSS CARDS -->
+    <div class="team-cards-grid reveal-group delay-2">
+      {teamMembers.map((member, idx) => {
+        const isReversed = idx % 2 === 1;
+        const isCompact = member.paragraphs.length === 0;
+
+        return (
+          <article class={`team-card ${isReversed ? 'team-card-reversed' : 'team-card-normal'} ${isCompact ? 'team-card-compact' : ''}`}>
+            <div class="team-card-inner">
+              
+              <!-- Media Column (Image + tags) -->
+              <div class="team-media-wrap">
+                <div class="team-img-box">
+                  <img 
+                    src={member.image} 
+                    alt={`${member.name} - ${member.role} at United Infracore Limited`}
+                    class="team-img"
+                    loading="lazy"
+                  />
+                  <div class="team-img-overlay" aria-hidden="true"></div>
+                </div>
+                
+                <div class="team-meta-desktop">
+                  <span class="team-role-tag">{member.role}</span>
+                  {member.experience && (
+                    <span class="team-exp-pill">{member.experience}</span>
+                  )}
+                </div>
+              </div>
+
+              <!-- Content Column (Bio + Title) -->
+              <div class="team-content-wrap">
+                <div class="team-card-head">
+                  <h3 class="team-member-name">{member.name}</h3>
+                  <div class="team-role-mobile">
+                    <span class="team-role-tag">{member.role}</span>
+                    {member.experience && (
+                      <span class="team-exp-pill">{member.experience}</span>
+                    )}
+                  </div>
+                </div>
+
+                {member.paragraphs.length > 0 ? (
+                  <div class="team-bio-paragraphs">
+                    {member.paragraphs.map((p) => (
+                      <p>{p}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="team-bio-placeholder">
+                    <span class="placeholder-tag">UIL Management Team</span>
+                  </div>
+                )}
+              </div>
+
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .leadership-team-section {
+    background: #FFFFFF;
+    padding: 90px 0 110px;
+    position: relative;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .team-header {
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto 56px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .team-header .eyebrow {
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .team-header h2 {
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 800;
+    color: var(--navy, #0D1938);
+    margin: 0 0 16px 0;
+    letter-spacing: -0.015em;
+    line-height: 1.18;
+  }
+
+  .team-header-sub {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+  }
+
+  /* Team Grid */
+  .team-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    width: 100%;
+  }
+
+  .team-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 20px rgba(13, 25, 56, 0.04);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .team-card-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 34px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 1. NORMAL CARD: Image on Left, Desc on Right */
+  .team-card-normal {
+    border-left: 4px solid var(--navy, #17245B);
+    background: #FFFFFF;
+  }
+
+  .team-card-normal .team-card-inner {
+    flex-direction: row;
+  }
+
+  .team-card-normal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(13, 25, 56, 0.08);
+    border-left-color: #30458F;
+  }
+
+  /* 2. REVERSED CARD: Desc on Left, Image on Right (CRISS CROSS) */
+  .team-card-reversed {
+    border-right: 4px solid var(--navy, #17245B);
+    border-left: 1px solid #E2E8F0;
+    background: #FBFDFE;
+  }
+
+  .team-card-reversed .team-card-inner {
+    flex-direction: row-reverse;
+  }
+
+  .team-card-reversed:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(13, 25, 56, 0.08);
+    border-right-color: #30458F;
+  }
+
+  /* Columns Sizing */
+  .team-media-wrap {
+    flex: 0 0 280px;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .team-content-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Compact Card (e.g. Priyanka) */
+  .team-card-compact .team-media-wrap {
+    flex: 0 0 180px;
+    width: 180px;
+  }
+
+  .team-card-compact .team-card-inner {
+    align-items: center;
+    padding: 24px 34px;
+  }
+
+  .team-card-compact .team-img-box {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Image styling */
+  .team-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.8;
+    background: #0D1938;
+    overflow: hidden;
+    border: 1px solid #CBD5E1;
+  }
+
+  .team-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.4s ease;
+  }
+
+  .team-card:hover .team-img {
+    transform: scale(1.03);
+  }
+
+  .team-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 70%, rgba(13, 25, 56, 0.4) 100%);
+    pointer-events: none;
+  }
+
+  .team-meta-desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .team-role-tag {
+    display: inline-block;
+    font-family: "Archivo", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #17245B;
+    background: #EEF2F6;
+    padding: 6px 12px;
+    border: 1px solid #E2E8F0;
+    width: fit-content;
+  }
+
+  .team-exp-pill {
+    display: inline-block;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    background: #F8FAFC;
+    padding: 4px 10px;
+    border: 1px dashed #CBD5E1;
+    width: fit-content;
+  }
+
+  /* Content Heading & Bio */
+  .team-card-head {
+    border-bottom: 1px solid #F1F5F9;
+    padding-bottom: 14px;
+  }
+
+  .team-member-name {
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(20px, 2.2vw, 24px);
+    font-weight: 750;
+    color: var(--navy, #0D1938);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .team-role-mobile {
+    display: none;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .team-bio-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .team-bio-paragraphs p {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #334155;
+    margin: 0;
+    text-align: justify;
+  }
+
+  .team-bio-placeholder {
+    padding: 12px 0;
+  }
+
+  .placeholder-tag {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748B;
+    font-style: italic;
+  }
+
+  /* Responsive styling */
+  @media (max-width: 900px) {
+    .team-card-inner,
+    .team-card-normal .team-card-inner,
+    .team-card-reversed .team-card-inner {
+      flex-direction: column !important;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .team-card-reversed {
+      border-right: 1px solid #E2E8F0;
+      border-left: 4px solid var(--navy, #17245B);
+    }
+
+    .team-media-wrap,
+    .team-card-compact .team-media-wrap {
+      flex: 0 0 auto;
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .team-content-wrap {
+      width: 100%;
+    }
+
+    .team-img-box,
+    .team-card-compact .team-img-box {
+      width: 140px;
+      height: 160px;
+      aspect-ratio: auto;
+      flex-shrink: 0;
+    }
+
+    .team-meta-desktop {
+      display: flex;
+    }
+
+    .team-role-mobile {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .leadership-team-section {
+      padding: 60px 0 80px;
+    }
+
+    .team-card-inner,
+    .team-card-normal .team-card-inner,
+    .team-card-reversed .team-card-inner {
+      padding: 20px;
+      gap: 18px;
+    }
+
+    .team-media-wrap,
+    .team-card-compact .team-media-wrap {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .team-img-box,
+    .team-card-compact .team-img-box {
+      width: 100%;
+      height: 280px;
+    }
+
+    .team-meta-desktop {
+      display: none;
+    }
+
+    .team-role-mobile {
+      display: flex;
+    }
+
+    .team-bio-paragraphs p {
+      text-align: left;
+    }
+  }
+</style>

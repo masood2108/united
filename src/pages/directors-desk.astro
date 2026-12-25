@@ -1,0 +1,364 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Director's Desk | United Infracore Limited" 
+  description="Message from the leadership of United Infracore Limited. Incepted in 2015 by The United Group of Companies, led by Mr. Dinesh Sonthalia and Mr. Kishan Sonthalia."
+  keywords="United Infracore Limited leadership, Dinesh Sonthalia, Kishan Sonthalia, Director's Desk, The United Group of Companies, Jamshedpur"
+  image="/Team/kishan.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Director's Desk", url: "/directors-desk" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Director's Desk | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span>About Us</span>
+          <span class="sep">/</span>
+          <span class="current">Director's Desk</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Executive Leadership</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Director's Desk</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Strategic vision, corporate philosophy, and commitment to nation-building through sustainable industrial services and community empowerment.
+        </p>
+      </div>
+    </section>
+
+    <!-- DIRECTORS DESK MAIN SECTION -->
+    <section class="section directors-page-section">
+      <div class="container">
+        <div class="directors-page-grid">
+
+          <!-- Left Column: Detailed Narrative -->
+          <div class="directors-narrative reveal">
+            <div class="eyebrow">Our Philosophy</div>
+            <h2>
+              <span class="text-reveal-wrap"><span class="text-reveal-line">Building Sustainable Value</span></span>
+              <span class="text-reveal-wrap"><span class="text-reveal-line">for India's Heavy Industries</span></span>
+            </h2>
+
+            <div class="narrative-body">
+              <p class="lead-text">
+                Incepted in 2015 by The United Group of Companies, led by <strong>Mr. Dinesh Sonthalia</strong> and <strong>Mr. Kishan Sonthalia</strong>, United Infracore Limited (UIL) is an organization founded on a benevolent approach and broad forward-looking vision that intends to positively impact the lives of millions of people in the forthcoming decade through employment and empowerment.
+              </p>
+
+              <p>
+                We believe in giving back to our valuable customers in terms of sustainable services and delivering a sustainable environment to our stakeholders. We strive to develop with changing technology, ensuring the adoption and deployment of more eco-friendly technology across heavy plant environments.
+              </p>
+
+              <p>
+                UIL is a responsible and visionary organization that aims to contribute significantly to the Country’s overall growth and industrial progress. Over the years, UIL has successfully ventured into many specialized service areas and proved its mettle to become a credible, preferred service partner to India's foremost manufacturing powerhouses.
+              </p>
+
+              <div class="capability-focus-box">
+                <h3>Primary Heavy Industry Support Spectrum</h3>
+                <p>Currently, UIL focuses on providing primary support services to heavy industries, which include:</p>
+                <div class="focus-tags-grid">
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Integrated Plant Operation Support</span>
+                  </div>
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Plant Maintenance & Overhauls</span>
+                  </div>
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Solid Waste Management</span>
+                  </div>
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Slag & Scrap Management</span>
+                  </div>
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Heavy Equipment Hiring & Fleet</span>
+                  </div>
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Crushing & Screening Operations</span>
+                  </div>
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Mechanical Maintenance Execution</span>
+                  </div>
+                  <div class="focus-tag">
+                    <span class="focus-tag-dot"></span>
+                    <span>Resource & Material Recovery</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Executive Card & Vision Quote -->
+          <div class="directors-profile-col reveal delay-2">
+            <div class="director-executive-card">
+              <div class="portrait-container">
+                <img 
+                  src="/Team/kishan.webp" 
+                  alt="Mr. Kishan Sonthalia — Managing Director, United Infracore Ltd." 
+                  class="portrait-img"
+                />
+                <div class="portrait-badge">
+                  <span>Managing Director</span>
+                </div>
+              </div>
+
+              <div class="quote-container">
+                <div class="quote-symbol" aria-hidden="true">“</div>
+                <blockquote class="executive-quote">
+                  My vision is to positively impact millions lives by 2030. I believe in my team. Together, we have been able to overcome every challenge and provide consistence service and support to all our clients across various sectors.
+                </blockquote>
+
+                <div class="executive-signoff">
+                  <h3 class="executive-name">Mr. Kishan Sonthalia</h3>
+                  <p class="executive-role">Managing Director, United Infracore Ltd.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <CTA />
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .directors-page-section {
+    background: #FFFFFF;
+    padding: 80px 0 100px;
+  }
+
+  .directors-page-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .directors-narrative h2 {
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(2.0rem, 3.2vw, 2.75rem);
+    font-weight: 750;
+    line-height: 1.18;
+    color: var(--navy);
+    margin: 12px 0 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .narrative-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .lead-text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #1E293B;
+    font-weight: 500;
+  }
+
+  .narrative-body p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #475569;
+    margin: 0;
+  }
+
+  .narrative-body strong {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .capability-focus-box {
+    margin-top: 24px;
+    padding: 28px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #17245B;
+  }
+
+  .capability-focus-box h3 {
+    font-family: "Archivo", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px;
+  }
+
+  .capability-focus-box > p {
+    font-size: 15px;
+    color: #64748B;
+    margin: 0 0 18px;
+  }
+
+  .focus-tags-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 16px;
+  }
+
+  .focus-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1E293B;
+  }
+
+  .focus-tag-dot {
+    width: 6px;
+    height: 6px;
+    background: #17245B;
+    flex-shrink: 0;
+  }
+
+  /* Right Executive Card */
+  .director-executive-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 16px 40px rgba(13, 25, 56, 0.08), 0 2px 6px rgba(13, 25, 56, 0.03);
+    overflow: hidden;
+    position: sticky;
+    top: 110px;
+  }
+
+  .portrait-container {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    background: #0D1938;
+    overflow: hidden;
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .portrait-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(13, 25, 56, 0.9);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-family: "Archivo", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .quote-container {
+    padding: 32px;
+    position: relative;
+    background: #FFFFFF;
+  }
+
+  .quote-symbol {
+    font-family: "Playfair Display", serif;
+    font-size: 60px;
+    line-height: 1;
+    color: #17245B;
+    opacity: 0.2;
+    margin-bottom: -20px;
+  }
+
+  .executive-quote {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 16.5px;
+    font-style: italic;
+    line-height: 1.65;
+    color: #1E293B;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .executive-signoff {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #F1F5F9;
+  }
+
+  .executive-name {
+    font-family: "Archivo", sans-serif;
+    font-size: 19px;
+    font-weight: 750;
+    color: #0D1938;
+    margin: 0 0 4px;
+  }
+
+  .executive-role {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748B;
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .directors-page-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .director-executive-card {
+      position: static;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .focus-tags-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .directors-page-section {
+      padding: 60px 0;
+    }
+
+    .portrait-container {
+      height: 340px;
+    }
+
+    .quote-container {
+      padding: 24px 20px;
+    }
+  }
+</style>

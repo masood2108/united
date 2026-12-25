@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Privacy Policy | United Infracore Limited" 
+  description="Privacy Policy of United Infracore Limited detailing our commitment to personal and corporate data protection, information usage, security standards, and statutory compliance."
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Privacy Policy", url: "/privacy-policy" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Privacy Policy</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Legal &amp; Compliance</div>
+        <h1>Privacy Policy</h1>
+        <p class="page-hero-sub">
+          United Infracore Limited is committed to protecting the confidentiality, integrity, and security of all personal and commercial information entrusted to us.
+        </p>
+      </div>
+    </section>
+
+    <!-- POLICY CONTENT -->
+    <section class="section legal-content-section" style="background: #FFFFFF; padding: 80px 0;">
+      <div class="container" style="max-width: 900px; margin: 0 auto;">
+        
+        <div class="legal-doc-header" style="margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line-light);">
+          <p style="font-family: 'Source Sans 3', sans-serif; font-size: 14px; color: var(--text-muted); margin: 0;">
+            <strong>Effective Date:</strong> January 1, 2026 &nbsp;|&nbsp; <strong>Entity:</strong> United Infracore Limited (CIN / Reg. Corporate Entity)
+          </p>
+        </div>
+
+        <article class="legal-article" style="font-family: 'Source Sans 3', sans-serif; font-size: 16px; line-height: 1.75; color: var(--text-secondary);">
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">1. Introduction &amp; Scope</h2>
+          <p>
+            United Infracore Limited ("UIL", "we", "our", or "the Company") operates industrial infrastructure, plant maintenance, raw material handling, and mechanized housekeeping services across India. This Privacy Policy outlines our practices concerning the collection, storage, processing, and disclosure of information obtained through our website (<a href="https://unitedinfracore.com" style="color: var(--navy); font-weight: 600;">unitedinfracore.com</a>), commercial communications, tender submissions, and client onboarding processes.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">2. Information We Collect</h2>
+          <p>We only collect information that is strictly necessary for legitimate industrial business operations, commercial inquiries, and statutory compliance:</p>
+          <ul style="padding-left: 24px; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px;">
+            <li><strong>Commercial &amp; Technical Inquiries:</strong> Name, professional title, corporate affiliation, business email address, telephone numbers, plant location, and technical project scope submitted via contact forms or email.</li>
+            <li><strong>Vendor &amp; Contractor Data:</strong> Corporate registration, GSTIN, PAN, bank details, safety certifications, and workforce compliance records.</li>
+            <li><strong>Automated Browsing Data:</strong> IP address, browser type, operating system, referral URLs, and interaction timestamps collected via essential cookies for security and system diagnostics.</li>
+          </ul>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">3. Purpose and Legal Basis for Processing</h2>
+          <p>We process collected data under the following legitimate business frameworks:</p>
+          <ul style="padding-left: 24px; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px;">
+            <li>To evaluate project feasibility, formulate commercial proposals, and execute industrial contracts.</li>
+            <li>To manage on-site technical operations, plant maintenance schedules, and heavy equipment deployment.</li>
+            <li>To comply with applicable Indian statutory regulations, including the Digital Personal Data Protection Act (DPDPA), Factories Act, and labor welfare standards.</li>
+            <li>To maintain website security, prevent fraud, and ensure continuous server availability.</li>
+          </ul>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">4. Data Protection &amp; Industrial Security Standards</h2>
+          <p>
+            UIL implements stringent technical, administrative, and physical safeguards to prevent unauthorized access, alteration, disclosure, or destruction of corporate and personal information. All electronic communications and data repositories are protected by enterprise-grade firewalls, SSL encryption, and restricted role-based access protocols.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">5. Disclosure of Information to Third Parties</h2>
+          <p>
+            <strong>We do not sell, rent, or trade personal or corporate data under any circumstances.</strong> Information is shared strictly on a need-to-know basis with:
+          </p>
+          <ul style="padding-left: 24px; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px;">
+            <li>Authorized technical partners, auditors, and legal advisors bound by binding confidentiality agreements.</li>
+            <li>Government authorities, statutory bodies, or law enforcement agencies when mandated by applicable law or judicial orders.</li>
+          </ul>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">6. Data Retention and User Rights</h2>
+          <p>
+            We retain information only for as long as necessary to fulfill the purposes for which it was collected, or as mandated by legal, tax, and regulatory requirements. Corporate representatives have the right to request access to, correction of, or deletion of their contact information by submitting a formal request to our compliance team.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">7. Grievance Redressal &amp; Official Contact</h2>
+          <p>For any inquiries, requests, or grievances regarding this Privacy Policy, please contact our compliance department:</p>
+          
+          <div style="background: var(--warm-white); border: 1px solid var(--line-light); border-left: 3px solid var(--navy); padding: 24px; border-radius: 4px; margin-top: 20px;">
+            <p style="margin: 0 0 6px;"><strong>United Infracore Limited</strong> — Compliance Office</p>
+            <p style="margin: 0 0 6px;"><strong>Head Office:</strong> 12, Diagonal Road, Bistupur, Jamshedpur – 831001, Jharkhand, India</p>
+            <p style="margin: 0 0 6px;"><strong>Corporate Office:</strong> Wellesly Mansion, 44 Rafi Ahmad Kidwai Road, Kolkata – 700017, West Bengal, India</p>
+            <p style="margin: 0 0 6px;"><strong>Phone:</strong> +91 657 2321449</p>
+            <p style="margin: 0;"><strong>Email:</strong> <a href="mailto:inquiry@unitedinfracore.com" style="color: var(--navy); font-weight: 600;">inquiry@unitedinfracore.com</a></p>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+  </main>
+
+  <Footer />
+</Layout>

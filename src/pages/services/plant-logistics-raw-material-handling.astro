@@ -1,0 +1,268 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
+import CTA from '../../components/CTA.astro';
+import Footer from '../../components/Footer.astro';
+
+const plantLogisticsImages = [
+  {
+    src: "/services/Plant Logistics & Raw Material Handling Services/Plant-logistics-Raw-Matrial.webp",
+    caption: "In-Plant Raw Material Logistics & Bulk Commodity Feeding",
+    alt: "Plant Logistics & Raw Material Handling"
+  },
+  {
+    src: "/services/Plant Logistics & Raw Material Handling Services/Ferro-alloy-bag-shifting-from-store-into-trucks.webp",
+    caption: "Ferro-Alloy Bag Shifting & Dispatch from Store into Trucks",
+    alt: "Ferro-Alloy Bag Shifting"
+  },
+  {
+    src: "/services/Plant Logistics & Raw Material Handling Services/Lime-transporting-and-filing-from-LCP-to-LF-by-Truck.webp",
+    caption: "Lime Transporting & Feeding Operations from LCP to LF by Truck Fleet",
+    alt: "Lime Transporting & Plant Feeding"
+  }
+];
+const siteUrl = (Astro.site?.origin || 'https://unitedinfracore.com').replace(/\/+$/, '');
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Plant Logistics & Raw Material Handling Services",
+  "serviceType": "Raw Material Handling & Plant Logistics",
+  "provider": { "@type": "Corporation", "name": "United Infracore Limited", "url": siteUrl },
+  "areaServed": "IN",
+  "url": `${siteUrl}/services/plant-logistics-raw-material-handling`,
+  "image": `${siteUrl}/services/Plant%20Logistics%20%26%20Raw%20Material%20Handling%20Services/Plant-logistics-Raw-Matrial.webp`,
+  "description": "End-to-end plant logistics, RMHS screening, wagon tippler operations, and bulk material handling across India's steel and process plants."
+};
+---
+
+<Layout 
+  title="Raw Material Handling & Plant Logistics | United Infracore Limited" 
+  description="Plant logistics, RMHS screening, wagon tippler operations, and bulk material handling (92 MMT/year, 1,600+ rakes/month) across India's major steel and industrial plants."
+  keywords="raw material handling services, RMHS, plant logistics, wagon tippler operations, stacker reclaimer, bulk material handling, iron ore screening, coal and coke screening, United Infracore Limited"
+  image="/services/Plant Logistics & Raw Material Handling Services/Plant-logistics-Raw-Matrial.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/#services" },
+    { name: "Raw Material Handling & Logistics", url: "/services/plant-logistics-raw-material-handling" }
+  ]}
+  schema={serviceSchema}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <a href="/#services">Services</a>
+          <span class="sep">/</span>
+          <span class="current">Plant Logistics & Raw Material Handling</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Service 01</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Plant Logistics & Raw Material Handling Services</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Safe and professional movement of raw materials, components, and bulk commodities within and outside the plant premises.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN SERVICE CONTENT -->
+    <section class="section overview-body-section">
+      <div class="container overview-body-grid">
+
+        <!-- SIDEBAR (LEFT) -->
+        <aside class="overview-sidebar reveal">
+          <div class="sidebar-card">
+            <span class="sidebar-tag">Summary</span>
+            <h4>Service Highlights</h4>
+            <div class="sidebar-divider"></div>
+            <ul class="sidebar-specs">
+              <li><strong>Core Function:</strong> Movement of raw materials & components within or outside plant</li>
+              <li><strong>Equipment Fleet:</strong> Bobcats, forklifts, cranes, backhoe loaders, commercial vehicles</li>
+              <li><strong>Materials Handled:</strong> Iron ore, coke, flux, limestone, lump iron ores, bulk materials</li>
+              <li><strong>Execution Standard:</strong> Skilled operators with utmost safety standards</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-cta-card">
+            <h4>Inquire About This Service</h4>
+            <p>Connect with our team for plant logistics and raw material handling support.</p>
+            <a href="/contact" class="sidebar-cta-btn">
+              Contact Us
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT (RIGHT) -->
+        <div class="overview-main-copy reveal delay-2">
+
+          <!-- INTERACTIVE GALLERY CAROUSEL -->
+          <ServiceGallery 
+            images={plantLogisticsImages} 
+            title="Logistics & Material Movement In Action"
+            eyebrow="On-Site Visual Gallery"
+            id="logistics-gallery"
+          />
+
+          <!-- SECTION 1: PLANT LOGISTICS & BULK MATERIAL HANDLING -->
+          <div>
+            <div class="eyebrow">Logistics Section 01</div>
+            <h2>Plant Logistics & Bulk Material Handling</h2>
+            <p class="lead-text">
+              Plant logistics refers to the continuous movement of raw materials, minerals, and finished components within and outside the plant. United Infracore executes high-volume raw material feeding reaching up to <strong>60,000 MT per day</strong> of diverse materials.
+            </p>
+            <p>
+              To ensure uninterrupted production across integrated steel and metal plants, we manage high-capacity <strong>Stacker Reclaimers</strong> and specialized heavy earthmoving machinery integrated with modern <strong>Yard Management Systems (YMS)</strong>.
+            </p>
+            
+            <div class="overview-highlight-box">
+              <h3>Fleet & Handling Infrastructure</h3>
+              <ul class="capability-checklist">
+                <li><strong>Heavy Stacker Reclaimers:</strong> Operating and maintaining rail-mounted stacker reclaimers for bulk stockpiles.</li>
+                <li><strong>Skid Steer & Mobile Fleet:</strong> Bobcats, front-end wheel loaders, backhoe loaders, and heavy hydraulic dumpers for fast internal transit.</li>
+                <li><strong>Forklift & Container Logistics:</strong> Heavy industrial forklifts dedicated to material handling and rapid container evacuation.</li>
+                <li><strong>24/7 Dispatch Coordination:</strong> Real-time rake loading, intra-plant route optimization, and zero-delay furnace feeding.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 2: RAW MATERIAL HANDLING SERVICES (RMHS) & SCREENING OPERATIONS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Logistics Section 02</div>
+            <h2>Raw Material Handling Services (RMHS) & Screening Operations</h2>
+            <p class="lead-text">
+              RMHS is engineered for calibrated material sizing and steady feed delivery to blast furnaces, sinter plants, and steel melting shops.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Calibrated Sizing & Screening Activities</h3>
+              <ul class="capability-checklist">
+                <li><strong>Coal & Coke Screening:</strong> Double deck screening producing +35 mm Hard Cokes, +10 mm Nut Cokes, and Coke Breeze for optimal blast furnace combustion.</li>
+                <li><strong>Iron Ore Step Screening:</strong> Highly modified step screens (+10 mm net) providing clean iron ore without fines, with separated fines directed to recycling streams.</li>
+                <li><strong>Flux & Limestone Sizing:</strong> Precise screening and proportioning of flux, dolomite, and limestone for melting shops.</li>
+                <li><strong>Rotary Screening Facilities:</strong> High-throughput rotary screens for secondary raw material classification and slag dump recovery.</li>
+              </ul>
+            </div>
+
+            <p style="margin-top: 24px;">
+              We provide total reliability in raw material handling through stringent SOPs, skilled equipment operators, and preventive machinery maintenance.
+            </p>
+          </div>
+
+          <!-- SECTION 3: WAGON TIPPLER OPERATIONS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Logistics Section 03</div>
+            <h2>Wagon Tippler Operations</h2>
+            <p class="lead-text">
+              Iron ore, coal, coke and fluxes move from rail wagons into controlled storage and feeding systems through a synchronized material flow: <strong>Wagon Tippler &rarr; Hopper &rarr; Conveyor &rarr; Yard or Process Unit</strong>.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Wagon Tippling &amp; Flow Control</h3>
+              <ul class="capability-checklist">
+                <li><strong>Unloading:</strong> Position and clamp the wagon, coordinate the side-arm charger or wagon pusher, then control the hydraulic tip.</li>
+                <li><strong>Flow Control:</strong> Operate the hopper and apron feeder, suppress dust and separate material by type to prevent choking or overflow.</li>
+                <li><strong>Safe Working:</strong> Monitor interlocks and alarms, maintain safe working zones and follow tipping procedures to prevent spillage and derailment.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SECTION 4: MATERIAL HANDLING IN NUMBERS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Logistics Section 04</div>
+            <h2>Material Handling in Numbers</h2>
+            <p class="lead-text">
+              Handling <strong>92 million tonnes per year</strong> and <strong>1,600+ rakes per month</strong> across five major operating locations—covering iron, coal, dolomite, lime, DRI, and finished goods.
+            </p>
+
+            <div class="overview-highlight-box">
+              <h3>Five Operating Locations &amp; Annual Tonnage</h3>
+              <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; min-width: 520px;">
+                  <thead>
+                    <tr style="border-bottom: 2px solid var(--border-color, #d9dfe7);">
+                      <th style="padding: 10px 12px;">Location</th>
+                      <th style="padding: 10px 12px;">Client</th>
+                      <th style="padding: 10px 12px;">Cargo</th>
+                      <th style="padding: 10px 12px;">Rakes / Month</th>
+                      <th style="padding: 10px 12px;">MMT / Year</th>
+                      <th style="padding: 10px 12px;">Wagon Tippler</th>
+                      <th style="padding: 10px 12px;">Stacker</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom: 1px solid var(--border-color, #e5e9f0);">
+                      <td style="padding: 9px 12px;"><strong>Kalinganagar</strong></td>
+                      <td style="padding: 9px 12px;">TSK</td>
+                      <td style="padding: 9px 12px;">Iron</td>
+                      <td style="padding: 9px 12px;">600</td>
+                      <td style="padding: 9px 12px;">24</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color, #e5e9f0);">
+                      <td style="padding: 9px 12px;"><strong>Jajpur</strong></td>
+                      <td style="padding: 9px 12px;">NINL</td>
+                      <td style="padding: 9px 12px;">Coal</td>
+                      <td style="padding: 9px 12px;">12</td>
+                      <td style="padding: 9px 12px;">3</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color, #e5e9f0);">
+                      <td style="padding: 9px 12px;"><strong>Angul</strong></td>
+                      <td style="padding: 9px 12px;">TSM</td>
+                      <td style="padding: 9px 12px;">Coal, iron</td>
+                      <td style="padding: 9px 12px;">&mdash;</td>
+                      <td style="padding: 9px 12px;">21</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color, #e5e9f0);">
+                      <td style="padding: 9px 12px;"><strong>Jamshedpur</strong></td>
+                      <td style="padding: 9px 12px;">TSL</td>
+                      <td style="padding: 9px 12px;">Iron, coal, FG</td>
+                      <td style="padding: 9px 12px;">800</td>
+                      <td style="padding: 9px 12px;">38</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                      <td style="padding: 9px 12px;">Yes</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 9px 12px;"><strong>Ghamaria</strong></td>
+                      <td style="padding: 9px 12px;">USHAMART</td>
+                      <td style="padding: 9px 12px;">Iron, coal, DRI</td>
+                      <td style="padding: 9px 12px;">200</td>
+                      <td style="padding: 9px 12px;">6</td>
+                      <td style="padding: 9px 12px;">Manual</td>
+                      <td style="padding: 9px 12px;">No</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+                MMT = million metric tonnes. FG = finished goods. DRI = direct-reduced iron. Monthly rake count for Angul is unspecified.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+  </main>
+
+  <Footer />
+</Layout>

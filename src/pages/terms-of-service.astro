@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Terms of Service | United Infracore Limited" 
+  description="Terms of Service governing the use of United Infracore Limited's website, commercial tenders, and industrial service engagement terms."
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Terms of Service", url: "/terms-of-service" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Terms of Service</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Legal &amp; Compliance</div>
+        <h1>Terms of Service</h1>
+        <p class="page-hero-sub">
+          Terms and conditions governing the access and use of United Infracore Limited's digital platforms, commercial proposals, and technical documentation.
+        </p>
+      </div>
+    </section>
+
+    <!-- TERMS CONTENT -->
+    <section class="section legal-content-section" style="background: #FFFFFF; padding: 80px 0;">
+      <div class="container" style="max-width: 900px; margin: 0 auto;">
+        
+        <div class="legal-doc-header" style="margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line-light);">
+          <p style="font-family: 'Source Sans 3', sans-serif; font-size: 14px; color: var(--text-muted); margin: 0;">
+            <strong>Effective Date:</strong> January 1, 2026 &nbsp;|&nbsp; <strong>Entity:</strong> United Infracore Limited
+          </p>
+        </div>
+
+        <article class="legal-article" style="font-family: 'Source Sans 3', sans-serif; font-size: 16px; line-height: 1.75; color: var(--text-secondary);">
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">1. Acceptance of Terms</h2>
+          <p>
+            By accessing or using the website of United Infracore Limited ("UIL", "the Company"), or by initiating commercial and technical correspondence through our portal, you agree to be bound by these Terms of Service and all applicable laws and regulations in India. If you do not agree with any of these terms, you are prohibited from using or accessing this site.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">2. Scope of Industrial Services &amp; Quotations</h2>
+          <p>
+            The content provided on this website—including service descriptions for mechanized housekeeping, plant logistics, raw material handling, blast furnace operations, heavy equipment hiring, and process management—is for informational and preliminary assessment purposes. Formal agreements, service level agreements (SLAs), operational scope of work (SOW), and pricing are governed exclusively by definitive bilateral commercial contracts executed between UIL and the respective corporate client.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">3. Intellectual Property Rights</h2>
+          <p>
+            All content, trademarks, logos, graphic assets, technical diagrams, operational metrics, and proprietary methodologies displayed on this website are the exclusive intellectual property of United Infracore Limited or its licensors. Reproduction, distribution, modification, or public display of any materials without prior written consent from UIL is strictly prohibited.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">4. Health, Safety &amp; Environmental (HSE) Adherence</h2>
+          <p>
+            All physical operations executed by UIL at client premises strictly adhere to our ISO 9001 (QMS), ISO 14001 (EMS), and ISO 45001 (OH&amp;S) management certifications, National Safety Council (NSC) standards, and the statutory workplace safety guidelines prescribed by the Directorate General of Mines Safety (DGMS) and the Factories Act.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">5. Limitation of Liability</h2>
+          <p>
+            While UIL endeavors to maintain current and accurate information on this portal, the website and its contents are provided "as is" without warranty of any kind, express or implied. Under no circumstances shall UIL be liable for any indirect, consequential, punitive, or incidental damages arising from the use or inability to use this website.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">6. Governing Law &amp; Jurisdiction</h2>
+          <p>
+            These Terms of Service shall be governed by and construed in accordance with the laws of the Republic of India. Any disputes arising out of or in connection with these terms or the use of this website shall be subject to the exclusive jurisdiction of the competent courts in Jamshedpur, Jharkhand, or Kolkata, West Bengal, India.
+          </p>
+
+          <h2 style="font-family: 'Archivo', sans-serif; font-size: 24px; color: var(--navy); margin: 36px 0 16px;">7. Corporate Contact Information</h2>
+          <p>For inquiries regarding commercial partnerships, tender documentation, or these Terms of Service, please reach out to our corporate team:</p>
+          
+          <div style="background: var(--warm-white); border: 1px solid var(--line-light); border-left: 3px solid var(--navy); padding: 24px; border-radius: 4px; margin-top: 20px;">
+            <p style="margin: 0 0 6px;"><strong>United Infracore Limited</strong></p>
+            <p style="margin: 0 0 6px;"><strong>Head Office:</strong> 12, Diagonal Road, Bistupur, Jamshedpur – 831001, Jharkhand, India</p>
+            <p style="margin: 0 0 6px;"><strong>Corporate Office:</strong> Wellesly Mansion, 44 Rafi Ahmad Kidwai Road, Kolkata – 700017, West Bengal, India</p>
+            <p style="margin: 0 0 6px;"><strong>Phone:</strong> +91 657 2321449</p>
+            <p style="margin: 0;"><strong>Email:</strong> <a href="mailto:inquiry@unitedinfracore.com" style="color: var(--navy); font-weight: 600;">inquiry@unitedinfracore.com</a></p>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+  </main>
+
+  <Footer />
+</Layout>

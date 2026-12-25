@@ -1,0 +1,182 @@
+---
+const services = [
+  {
+    num: "01",
+    title: "Raw Material Handling\n& Logistics",
+    desc: "End-to-end material handling, stacking, conveying, and logistics to ensure uninterrupted manufacturing feeds.",
+    href: "/services/plant-logistics-raw-material-handling",
+    icon: "cube"
+  },
+  {
+    num: "02",
+    title: "Plant Operation &\nMaintenance",
+    desc: "Comprehensive O&M services to maximize uptime, ensure safety standards, and improve operational plant efficiency.",
+    href: "/services/plant-operation-maintenance",
+    icon: "wrench"
+  },
+  {
+    num: "03",
+    title: "Hot Slag Handling &\nMetal Recovery",
+    desc: "Specialized hot slag handling, scrap yard management with crane recovery, and environmental waste recycling.",
+    href: "/services/process-management-solutions",
+    icon: "flame"
+  },
+  {
+    num: "04",
+    title: "Heavy Mobile\nEquipment Support",
+    desc: "Reliable fleet of heavy earthmovers and specialized machinery with certified operators for plant support.",
+    href: "/services/heavy-equipment-hiring",
+    icon: "truck"
+  },
+  {
+    num: "05",
+    title: "Industrial Mechanized\nHousekeeping",
+    desc: "Specialized housekeeping for industrial plant areas, roadways, equipment, and zero-dust pollution control.",
+    href: "/services/industrial-mechanized-housekeeping",
+    icon: "factory"
+  },
+  {
+    num: "06",
+    title: "Manpower &\nIndustrial Support",
+    desc: "Skilled workforce deployment, fabrication & erection, plant shutdown management, and customized industrial solutions.",
+    href: "/services/value-added-services",
+    icon: "shield"
+  }
+];
+---
+
+<section class="services-exact-section" id="services">
+  <!-- FULL SECTION BACKGROUND LAYER -->
+  <div class="services-bg-layer" aria-hidden="true">
+    <img 
+      src="/bg_service.webp" 
+      alt="" 
+      class="services-full-bg-img"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+
+  <div class="services-exact-container">
+
+    <!-- LEFT COLUMN: EDITORIAL INTRO & INDUSTRIAL CUT IMAGE -->
+    <div class="services-left-col reveal">
+      <div class="services-intro-block">
+        <div class="services-eyebrow">
+          <span>OUR SERVICES</span>
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h2 class="services-editorial-headline">
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Integrated solutions</span></span>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">for a more reliable</span></span>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">tomorrow.</span></span>
+        </h2>
+
+        <p class="services-editorial-lead">
+          From plant maintenance to material handling, we deliver specialized industrial services that enhance safety, improve efficiency and keep your operations moving.
+        </p>
+
+        <a href="/contact" class="services-view-all-btn">
+          <span>CONTACT</span>
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: 2-COLUMN BY 3-ROW EXACT TECHNICAL MATRIX -->
+    <div class="services-right-col reveal delay-2">
+      <div class="services-matrix reveal-group">
+        {services.map((item) => (
+          <a href={item.href} class="matrix-cell" title={`Explore ${item.title.replace('\n', ' ')}`}>
+            
+            <div class="matrix-cell-num">{item.num}</div>
+
+            <div class="matrix-cell-body">
+              <div class="matrix-icon-box" aria-hidden="true">
+                {item.icon === "flame" && (
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                  </svg>
+                )}
+
+                {item.icon === "factory" && (
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 20h20"/>
+                    <path d="M3 20V10l5 3V10l5 3V5h4v15"/>
+                    <path d="M17 9h.01"/>
+                    <path d="M17 13h.01"/>
+                    <path d="M17 17h.01"/>
+                  </svg>
+                )}
+
+                {item.icon === "cube" && (
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <path d="M3.27 6.96L12 12.01l8.73-5.05"/>
+                    <path d="M12 22.08V12"/>
+                  </svg>
+                )}
+
+                {item.icon === "gear" && (
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                )}
+
+                {item.icon === "wrench" && (
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                )}
+
+                {item.icon === "truck" && (
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                    <path d="M15 18H9"/>
+                    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                    <circle cx="17" cy="18" r="2"/>
+                    <circle cx="7" cy="18" r="2"/>
+                  </svg>
+                )}
+
+                {item.icon === "shield" && (
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                  </svg>
+                )}
+              </div>
+
+              <div class="matrix-text-wrap">
+                <h3 class="matrix-title">
+                  {item.title.split('\n').map((line, idx) => (
+                    <span>{line}{idx === 0 && <br />}</span>
+                  ))}
+                </h3>
+                <p class="matrix-desc">{item.desc}</p>
+              </div>
+
+              <div class="matrix-arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </div>
+            </div>
+
+          </a>
+        ))}
+      </div>
+
+      <!-- BOTTOM SLOGAN STRIP -->
+      <div class="services-footer-strip">
+        <span class="footer-blue-bar"></span>
+        <span class="footer-slogan">PEOPLE &nbsp;|&nbsp; PROCESS &nbsp;|&nbsp; PERFORMANCE</span>
+      </div>
+    </div>
+
+  </div>
+</section>

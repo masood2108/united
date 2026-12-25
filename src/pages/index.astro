@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ClientMarquee from '../components/ClientMarquee.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Certifications from '../components/Certifications.astro';
+import WhyUIL from '../components/WhyUIL.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+const siteUrl = (Astro.site?.origin || 'https://unitedinfracore.com').replace(/\/+$/, '');
+
+const homeServicesSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "United Infracore Limited Core Industrial Services",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Raw Material Handling & Logistics", "url": `${siteUrl}/services/plant-logistics-raw-material-handling` },
+    { "@type": "ListItem", "position": 2, "name": "Plant Operation & Maintenance", "url": `${siteUrl}/services/plant-operation-maintenance` },
+    { "@type": "ListItem", "position": 3, "name": "Hot Slag Handling & Metal Recovery", "url": `${siteUrl}/services/process-management-solutions` },
+    { "@type": "ListItem", "position": 4, "name": "Heavy Mobile Equipment Support", "url": `${siteUrl}/services/heavy-equipment-hiring` },
+    { "@type": "ListItem", "position": 5, "name": "Industrial Mechanized Housekeeping", "url": `${siteUrl}/services/industrial-mechanized-housekeeping` },
+    { "@type": "ListItem", "position": 6, "name": "Manpower & Industrial Support", "url": `${siteUrl}/services/value-added-services` }
+  ]
+};
+---
+
+<Layout
+  title="United Infracore Limited | Integrated Industrial Plant Services & Logistics"
+  description="United Infracore Limited (UIL) — India's premier integrated industrial solution provider since 2015. Raw material handling, plant O&M, hot slag recovery, heavy fleet & mechanized housekeeping."
+  keywords="United Infracore Limited, UIL, plant operations and maintenance, raw material handling, wagon tippler operations, hot slag handling, metal recovery, industrial mechanized housekeeping, heavy equipment hiring, Jamshedpur industrial logistics, steel plant services"
+  image="/og.webp"
+  schema={homeServicesSchema}
+>
+  <Header />
+  <main>
+    <Hero />
+    <ClientMarquee />
+    <About />
+    <Services />
+    <Certifications />
+    <WhyUIL />
+    <CTA />
+  </main>
+  <Footer />
+</Layout>

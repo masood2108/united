@@ -1,0 +1,418 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+
+const csrItems = [
+  {
+    src: "/CSR/CSR Program.webp",
+    title: "CSR Program",
+    featured: true
+  },
+  {
+    src: "/CSR/cleanliness drive.webp",
+    title: "Cleanliness Drive"
+  },
+  {
+    src: "/CSR/blood donation camp.webp",
+    title: "Blood Donation Camp"
+  },
+  {
+    src: "/CSR/health checkup camp.webp",
+    title: "Health Checkup Camp"
+  },
+  {
+    src: "/CSR/eyecheckup camp.webp",
+    title: "Eye Checkup Camp"
+  },
+  {
+    src: "/CSR/feeding camp for poor.webp",
+    title: "Feeding Camp for Poor"
+  },
+  {
+    src: "/CSR/blanket dist to poor people.webp",
+    title: "Blanket Distribution to Poor People"
+  },
+  {
+    src: "/CSR/sports item dist.webp",
+    title: "Sports Item Distribution"
+  },
+  {
+    src: "/CSR/homevisit.webp",
+    title: "Home Visit"
+  },
+  {
+    src: "/CSR/childrenday.webp",
+    title: "Children's Day"
+  },
+  {
+    src: "/CSR/Road Safety Awareness & CSR Activity.webp",
+    title: "Road Safety Awareness & CSR Activity"
+  },
+  {
+    src: "/CSR/diwali.webp",
+    title: "Rangoli Competition in Diwali with Gifts"
+  }
+];
+---
+
+<Layout 
+  title="Corporate Social Responsibility (CSR) | United Infracore Limited" 
+  description="Explore Corporate Social Responsibility (CSR) initiatives by United Infracore Limited: blood donation camps, health checkups, cleanliness drives, home visits, and community welfare."
+  keywords="United Infracore CSR, corporate social responsibility, blood donation camp, cleanliness drive, community welfare Jamshedpur, health checkup camp"
+  image="/CSR/CSR Program.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "CSR Initiatives", url: "/csr" }
+  ]}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Corporate Social Responsibility (CSR) | United Infracore Limited"
+  }}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <span class="current">CSR Initiatives</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Social Responsibility</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Corporate Social Responsibility</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Committed to sustainable community upliftment, healthcare access, environmental cleanliness drives, and social welfare programs across India.
+        </p>
+      </div>
+    </section>
+
+    <!-- CSR GALLERY SECTION -->
+    <section class="csr-gallery-section">
+      <div class="container">
+
+        <div class="csr-section-header reveal">
+          <div class="eyebrow">Community In Action</div>
+          <h2>
+            <span class="text-reveal-wrap"><span class="text-reveal-line">Our Social & Community Initiatives</span></span>
+          </h2>
+          <p class="csr-header-sub">
+            Empowering local communities and promoting health, wellness, and education through targeted on-ground welfare drives.
+          </p>
+        </div>
+
+        <div class="csr-grid reveal-group delay-2">
+          {csrItems.map((item, index) => (
+            <article class={`csr-card ${item.featured ? 'csr-card-featured' : ''}`}>
+              <button
+                type="button"
+                class="csr-image-wrapper csr-image-trigger"
+                data-src={item.src}
+                data-title={item.title}
+                aria-label={`View full image: ${item.title}`}
+              >
+                <img 
+                  src={item.src} 
+                  alt={item.title} 
+                  class="csr-image"
+                  loading={index < 3 ? "eager" : "lazy"}
+                />
+              </button>
+              <div class="csr-card-body">
+                <h3 class="csr-title">{item.title}</h3>
+              </div>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+    <!-- FULL IMAGE LIGHTBOX -->
+    <div id="csr-lightbox" class="csr-lightbox" role="dialog" aria-modal="true" aria-labelledby="csr-lightbox-title" hidden>
+      <button type="button" id="csr-lightbox-close" class="csr-lightbox-close" aria-label="Close full image">&times;</button>
+      <figure class="csr-lightbox-figure">
+        <img id="csr-lightbox-img" src="" alt="" class="csr-lightbox-img" />
+        <figcaption id="csr-lightbox-title" class="csr-lightbox-title"></figcaption>
+      </figure>
+    </div>
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  function initCsrLightbox() {
+    const lightbox = document.getElementById('csr-lightbox');
+    const lightboxImg = document.getElementById('csr-lightbox-img') as HTMLImageElement | null;
+    const lightboxTitle = document.getElementById('csr-lightbox-title');
+    const closeBtn = document.getElementById('csr-lightbox-close');
+    if (!lightbox || !lightboxImg || !lightboxTitle || !closeBtn) return;
+
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightboxImg.src = '';
+      lightboxImg.alt = '';
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('.csr-image-trigger').forEach((trigger) => {
+      if (trigger.dataset.bound === 'true') return;
+      trigger.dataset.bound = 'true';
+      trigger.addEventListener('click', () => {
+        const src = trigger.dataset.src || '';
+        const title = trigger.dataset.title || '';
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        lightboxTitle.textContent = title;
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    if (closeBtn.dataset.bound !== 'true') {
+      closeBtn.dataset.bound = 'true';
+      closeBtn.addEventListener('click', closeLightbox);
+    }
+
+    if (lightbox.dataset.bound !== 'true') {
+      lightbox.dataset.bound = 'true';
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+      });
+    }
+  }
+
+  initCsrLightbox();
+  document.addEventListener('astro:page-load', initCsrLightbox);
+</script>
+
+<style>
+  .csr-gallery-section {
+    background: #FFFFFF;
+    padding: 36px 0 36px !important;
+  }
+
+  .csr-section-header {
+    margin-bottom: 48px;
+    max-width: 720px;
+  }
+
+  .csr-section-header h2 {
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(28px, 3.8vw, 38px);
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0 14px;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .csr-header-sub {
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: #64748B;
+    margin: 0;
+  }
+
+  /* 7-IMAGE BALANCED GRID: 1 FEATURED HERO CARD + 6 EXPANSIVE 2-COL CARDS */
+  .csr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+
+  .csr-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(13, 25, 56, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .csr-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(13, 25, 56, 0.09);
+    border-color: #CBD5E1;
+  }
+
+  /* FEATURED CARD: SPANS FULL WIDTH (ROW 1) */
+  .csr-card-featured {
+    grid-column: 1 / -1;
+  }
+
+  .csr-card-featured .csr-image-wrapper {
+    aspect-ratio: 21 / 9;
+    max-height: 480px;
+  }
+
+  .csr-image-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    position: relative;
+    overflow: hidden;
+    background: #F8FAFC;
+    border: 0;
+    padding: 0;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .csr-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  /* LIGHTBOX MODAL */
+  .csr-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(11, 18, 32, 0.92);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .csr-lightbox[hidden] {
+    display: none;
+  }
+
+  .csr-lightbox-figure {
+    margin: 0;
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .csr-lightbox-img {
+    max-width: 92vw;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .csr-lightbox-title {
+    font-family: "Archivo", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-align: center;
+  }
+
+  .csr-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(11, 18, 32, 0.75);
+    color: #FFFFFF;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .csr-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #FFFFFF;
+  }
+
+  .csr-card-body {
+    padding: 24px 28px 26px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .csr-card-featured .csr-card-body {
+    padding: 26px 32px;
+  }
+
+  .csr-title {
+    font-family: "Archivo", sans-serif;
+    font-size: 22px;
+    font-weight: 750;
+    color: var(--navy);
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .csr-card-featured .csr-title {
+    font-size: 26px;
+  }
+
+  /* RESPONSIVE LAYOUT */
+  @media (max-width: 900px) {
+    .csr-gallery-section {
+      padding: 24px 0 28px !important;
+    }
+
+    .csr-section-header {
+      margin-bottom: 28px;
+    }
+
+    .csr-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .csr-card-featured {
+      grid-column: auto;
+    }
+
+    .csr-card-featured .csr-image-wrapper {
+      aspect-ratio: 16 / 10;
+      max-height: none;
+    }
+
+    .csr-card-body {
+      padding: 18px 20px;
+    }
+
+    .csr-title {
+      font-size: 19px;
+    }
+
+    .csr-card-featured .csr-title {
+      font-size: 20px;
+    }
+  }
+</style>

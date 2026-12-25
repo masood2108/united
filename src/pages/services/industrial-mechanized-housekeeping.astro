@@ -1,0 +1,200 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
+import CTA from '../../components/CTA.astro';
+import Footer from '../../components/Footer.astro';
+
+const housekeepingImages = [
+  {
+    src: "/services/Industrial Mechanized Housekeeping Services/industrial-housekeeping-services.webp",
+    caption: "Industrial Mechanized Housekeeping & Plant Facility Management",
+    alt: "Industrial Mechanized Housekeeping"
+  },
+  {
+    src: "/services/Industrial Mechanized Housekeeping Services/Scrubber-drier-and-Vacuum-cleaning-at-Shop-Floor.webp",
+    caption: "Scrubber Drier & Heavy Vacuum Cleaning Operations at Shop Floor",
+    alt: "Scrubber Drier and Vacuum Cleaning"
+  },
+  {
+    src: "/services/Industrial Mechanized Housekeeping Services/Torpedo-Pit-cleaning-by-Super-sucker-machine-and-IVC.webp",
+    caption: "Torpedo Pit Cleaning Operations by Super Sucker Machine & IVC",
+    alt: "Torpedo Pit Cleaning"
+  },
+  {
+    src: "/services/Industrial Mechanized Housekeeping Services/Conveyor-cleaning-activities.webp",
+    caption: "High-Efficiency Conveyor System & Transfer Chute Cleaning Activities",
+    alt: "Conveyor Cleaning Activities"
+  }
+];
+const siteUrl = (Astro.site?.origin || 'https://unitedinfracore.com').replace(/\/+$/, '');
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Industrial Mechanized Housekeeping Services",
+  "serviceType": "Industrial Mechanized Cleaning and Housekeeping",
+  "provider": { "@type": "Corporation", "name": "United Infracore Limited", "url": siteUrl },
+  "areaServed": "IN",
+  "url": `${siteUrl}/services/industrial-mechanized-housekeeping`,
+  "image": `${siteUrl}/services/Industrial%20Mechanized%20Housekeeping%20Services/industrial-housekeeping-services.webp`,
+  "description": "5S manual housekeeping and industrial mechanized cleaning with super sucker machines, IVC vacuum systems, road sweepers, and scrubber driers."
+};
+---
+
+<Layout 
+  title="Industrial Mechanized Housekeeping | United Infracore Limited" 
+  description="5S manual housekeeping and mechanized industrial cleaning using super sucker machines, industrial vacuum systems, truck-mounted road sweepers, and ride-on scrubber driers."
+  keywords="industrial mechanized housekeeping, super sucker machine, industrial vacuum cleaning, road sweeping, dust suppression, 5S housekeeping, shop floor cleaning, United Infracore Limited"
+  image="/services/Industrial Mechanized Housekeeping Services/industrial-housekeeping-services.webp"
+  breadcrumbs={[
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/#services" },
+    { name: "Industrial Mechanized Housekeeping", url: "/services/industrial-mechanized-housekeeping" }
+  ]}
+  schema={serviceSchema}
+>
+  <Header />
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="page-hero-breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep">/</span>
+          <a href="/#services">Services</a>
+          <span class="sep">/</span>
+          <span class="current">Industrial Mechanized Housekeeping</span>
+        </div>
+        <div class="eyebrow eyebrow-dark">Service 05</div>
+        <h1>
+          <span class="text-reveal-wrap"><span class="text-reveal-line">Industrial Mechanized Housekeeping Services</span></span>
+        </h1>
+        <p class="page-hero-sub">
+          Comprehensive manual and high-productivity mechanized cleaning solutions driven by the 5S workplace management framework and advanced industrial cleaning machinery.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN SERVICE CONTENT -->
+    <section class="section overview-body-section">
+      <div class="container overview-body-grid">
+
+        <!-- SIDEBAR (LEFT) -->
+        <aside class="overview-sidebar reveal">
+          <div class="sidebar-card">
+            <span class="sidebar-tag">Summary</span>
+            <h4>Service Highlights</h4>
+            <div class="sidebar-divider"></div>
+            <ul class="sidebar-specs">
+              <li><strong>Core Principles:</strong> 5S Practice (Organization, Neatness, Cleanliness, Standardization, Discipline)</li>
+              <li><strong>Manual Operations:</strong> Skilled & unskilled workers with manual equipment</li>
+              <li><strong>Mechanized Fleet:</strong> Ride-on sweepers, scrubber driers, industrial vacuum cleaners</li>
+              <li><strong>Waste & Drains:</strong> Sludge waste management & drain cleaning via sucker machines</li>
+              <li><strong>Key Objective:</strong> Enhanced cleaning efficiency & increased productivity</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-cta-card">
+            <h4>Inquire About This Service</h4>
+            <p>Connect with our operations team for housekeeping and mechanized cleaning services.</p>
+            <a href="/contact" class="sidebar-cta-btn">
+              Contact Us
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT (RIGHT) -->
+        <div class="overview-main-copy reveal delay-2">
+
+          <!-- INTERACTIVE GALLERY CAROUSEL -->
+          <ServiceGallery 
+            images={housekeepingImages} 
+            title="Housekeeping & Mechanized Cleaning Operations"
+            eyebrow="On-Site Visual Gallery"
+            id="housekeeping-gallery"
+          />
+
+          <!-- SECTION 1: MANUAL HOUSEKEEPING -->
+          <div>
+            <div class="eyebrow">Housekeeping Section 01</div>
+            <h2>Manual Housekeeping</h2>
+            <p class="lead-text">
+              We provide manual housekeeping and cleaning services with the help of skilled and unskilled workers and manual cleaning equipment at plant premises and in-plant sites wherever mechanized cleaning is not possible through machines.
+            </p>
+            <p>
+              We always keep in mind that the management concept of <strong>“5S”</strong> is promoted for good housekeeping practices in workplaces, which includes five complementary principles:
+            </p>
+
+            <div class="five-s-grid">
+              <div class="five-s-card">
+                <div class="five-s-step">1S</div>
+                <div class="five-s-title">Organization</div>
+                <p>Systematic sorting and removal of unnecessary items from the work area.</p>
+              </div>
+              <div class="five-s-card">
+                <div class="five-s-step">2S</div>
+                <div class="five-s-title">Neatness</div>
+                <p>Orderly arrangement of tools, pathways, and materials for quick access.</p>
+              </div>
+              <div class="five-s-card">
+                <div class="five-s-step">3S</div>
+                <div class="five-s-title">Cleanliness</div>
+                <p>Regular and thorough cleaning of equipment, workspaces, and plant floors.</p>
+              </div>
+              <div class="five-s-card">
+                <div class="five-s-step">4S</div>
+                <div class="five-s-title">Standardization</div>
+                <p>Establishing consistent cleaning routines, inspection schedules, and standards.</p>
+              </div>
+              <div class="five-s-card">
+                <div class="five-s-step">5S</div>
+                <div class="five-s-title">Discipline</div>
+                <p>Maintaining adherence to housekeeping rules, continuous training, and workplace culture.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: INDUSTRIAL MECHANIZED CLEANING & SPECIALIZED PLANT OPERATIONS -->
+          <div style="margin-top: 40px;">
+            <div class="eyebrow">Housekeeping Section 02</div>
+            <h2>Industrial Mechanized Cleaning & Plant Operations</h2>
+            <p class="lead-text">
+              Industrial mechanized cleaning is executed with high-end ride-on sweepers, scrubber driers, truck-mounted industrial vacuum units (IVC), and high-capacity Super Sucker de-silting machines across mission-critical plant zones.
+            </p>
+            
+            <div class="overview-highlight-box">
+              <h3>Specialized Industrial Housekeeping Scope</h3>
+              <ul class="capability-checklist">
+                <li><strong>Heavy Plant Facilities:</strong> Specialized cleaning in Coke Plants, Sinter Plants, Steel Melting Shops (SMS), and Rolling Mills.</li>
+                <li><strong>Drain & Sump Cleaning:</strong> Industrial storm water drains, deep slurry pits, and underground drain desilting via Super Sucker units.</li>
+                <li><strong>Vacuum Cleaning Services (Wet & Dry):</strong> Truck-mounted IVC systems for managing heavy industrial spillages, dust recovery, and sludge evacuation.</li>
+                <li><strong>Mechanized Road Maintenance:</strong> Truck-mounted suction sweepers for external arterial roads and ride-on suction sweepers for internal shop floors.</li>
+                <li><strong>Mill Pathway Scrubbing:</strong> High-efficiency ride-on scrubber driers for oily, heavy-traffic mill pathways.</li>
+                <li><strong>High-Rise & Overhead Cleaning:</strong> De-dusting services, high-rise beam cleaning, window clearing, and industrial roof cleaning.</li>
+                <li><strong>Road Sweeping &amp; Dust Suppression:</strong> Truck-mounted sweepers remove mud, loose dust and debris from paved routes while dust suppression improves visibility.</li>
+                <li><strong>Offices &amp; Facilities:</strong> Daily housekeeping, washrooms, windows and carpets across plant offices and occupied facilities.</li>
+              </ul>
+            </div>
+
+            <p style="margin-top: 20px;">
+              Our skilled operators execute inside shop-floor housekeeping with maximum productivity, ensuring strict adherence to environmental standards and plant uptime requirements.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <CTA />
+
+  </main>
+
+  <Footer />
+</Layout>

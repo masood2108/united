@@ -1,0 +1,12 @@
+# Robots.txt for United Infracore Limited (https://unitedinfracore.com)
+User-agent: *
+Allow: /
+
+# Private / Duplicate routes
+Disallow: /api/
+Disallow: /contact-us
+Disallow: /clients
+
+# Sitemaps
+Sitemap: https://unitedinfracore.com/sitemap-index.xml
+Sitemap: https://unitedinfracore.com/sitemap-0.xml

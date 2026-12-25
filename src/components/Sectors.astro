@@ -1,0 +1,44 @@
+---
+const sectors = [
+  { no: "01", name: "Steel & Metallurgy", scope: "Integrated mills / Primary & secondary steelmaking" },
+  { no: "02", name: "Mining & Beneficiation", scope: "Iron ore, coal, bauxite extraction & handling" },
+  { no: "03", name: "Cement & Clinker", scope: "Raw material transport, kiln operations, grinding" },
+  { no: "04", name: "Thermal Power Plants", scope: "Coal handling plants, ash evacuation, maintenance" },
+  { no: "05", name: "Aluminium & Smelters", scope: "Potroom logistics, anode servicing, material recovery" },
+  { no: "06", name: "Heavy Infrastructure", scope: "Plant expansion, structural fabrication, erection" }
+];
+---
+
+<section class="sectors" id="sectors">
+
+    <div class="container">
+
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">
+                    Industry Sectors
+                </div>
+                <h2>
+                    Industries we serve across India.
+                </h2>
+            </div>
+            <div>
+                <p>
+                    Long-term operational partnerships embedded directly inside client production facilities, running continuous shifts under demanding industrial conditions.
+                </p>
+            </div>
+        </div>
+
+        <div class="sector-list" role="list">
+            {sectors.map((s) => (
+                <div class="sector-item" role="listitem">
+                    <span class="sector-no">{s.no}</span>
+                    <span class="sector-name">{s.name}</span>
+                    <span class="sector-meta">{s.scope}</span>
+                </div>
+            ))}
+        </div>
+
+    </div>
+
+</section>
