@@ -18,6 +18,13 @@ interface Props {
 
 const { blog } = Astro.props;
 
+const fullGalleryLinks: Record<string, string> = {
+  "diwali": "https://drive.google.com/drive/folders/1GyZkYamI449TeEafSoBhyoU1PoAZmSX_",
+  "durga-puja": "https://drive.google.com/drive/folders/1yghpKvosxJvJkl6iUldtiX_IU_C6ZHan",
+  "fun-saturday": "https://drive.google.com/drive/folders/1cui2-3pZXwbI_HwNmLIGbeTo4QeZYROS"
+};
+
+
 // Other blogs for related/next reading
 const relatedBlogs = blogs.filter((b) => b.slug !== blog.slug);
 const nextBlog = relatedBlogs[0] || blog;
@@ -313,14 +320,14 @@ const breadcrumbSchema = {
                 <div class="article-supporting-grid">
                   {blog.supportingImages.slice(1).map((img) => (
                     <figure class="supporting-grid-figure">
-                      <div class="supporting-grid-img-wrap">
+                      <a class="supporting-grid-img-wrap" href={img.src} target="_blank" rel="noopener noreferrer">
                         <img
                           src={img.src}
                           alt={img.alt}
                           class="supporting-grid-img"
                           loading="lazy"
                         />
-                      </div>
+                      </a>
                       {img.caption && (
                         <figcaption class="supporting-caption">
                           {img.caption}
@@ -339,6 +346,39 @@ const breadcrumbSchema = {
               )}
             </div>
           ))}
+
+          {blog.videos && blog.videos.length > 0 && (
+            <section class="blog-video-section">
+              <h2 class="content-heading">Video Gallery</h2>
+              <div class="blog-video-grid">
+                {blog.videos.map((video) => (
+                  <figure><video
+  controls
+  playsinline
+  preload="none"
+  poster={video.src.replace(/\.mp4$/, '.webp')}
+  aria-label={video.title}
+>
+                    <source src={video.src} type="video/mp4" />
+                  </video><figcaption class="supporting-caption">{video.title}</figcaption></figure>
+                ))}
+              </div>
+            </section>
+          )}
+
+          
+          {fullGalleryLinks[blog.slug] && (
+            <div style="margin: 32px 0;">
+              <a
+                href={fullGalleryLinks[blog.slug]}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-navy"
+              >
+                View Full Event Gallery →
+              </a>
+            </div>
+          )}
 
           <!-- TAGS & TOPICS ROW -->
           <div class="article-tags-row">
@@ -1099,4 +1139,9 @@ const breadcrumbSchema = {
       align-items: flex-start;
     }
   }
+  .blog-video-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  .blog-video-grid figure { margin: 0; min-width: 0; border: 1px solid #E2E8F0; }
+  .blog-video-grid video { width: 100%; aspect-ratio: 16/9; background: #0B1220; display: block; }
+  .article-body-col { min-width: 0; }
+  @media (max-width: 640px) { .blog-video-grid { grid-template-columns: 1fr; } }
 </style>
