@@ -1144,4 +1144,61 @@ const breadcrumbSchema = {
   .blog-video-grid video { width: 100%; aspect-ratio: 16/9; background: #0B1220; display: block; }
   .article-body-col { min-width: 0; }
   @media (max-width: 640px) { .blog-video-grid { grid-template-columns: 1fr; } }
+  /* Prevent image cropping throughout blog articles */
+
+.figure-frame,
+.inline-img-frame,
+.supporting-grid-img-wrap {
+  aspect-ratio: auto;
+  height: auto;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+/* Display complete images at their original aspect ratio */
+
+.featured-full-img,
+.inline-article-img,
+.supporting-grid-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  transition: none;
+}
+
+/* Disable hover zoom to prevent text cropping */
+
+.article-inline-figure:hover .inline-article-img,
+.supporting-grid-figure:hover .supporting-grid-img {
+  transform: none;
+}
+
+/* Prevent gallery overflow */
+
+.article-supporting-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.supporting-grid-img-wrap {
+  display: block;
+  width: 100%;
+}
+
+/* Display complete video previews */
+
+.blog-video-grid video {
+  object-fit: contain;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+  .article-supporting-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
