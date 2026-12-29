@@ -23,12 +23,12 @@ export interface BlogArticle {
   summary: string;
   lead: string;
   supportingImages: SupportingImage[];
-  videos?: { src: string; title: string }[];
   sections: Array<{
     heading?: string;
     paragraphs: string[];
     quote?: string;
     inlineImage?: SupportingImage;
+    extraImages?: SupportingImage[];
     keyPoints?: {
       title: string;
       items: string[];
@@ -51,46 +51,29 @@ export const blogs: BlogArticle[] = [
     "name": "United Infracore Limited",
     "avatar": "/imglogo.webp"
   },
-  "thumbnail": "/blogs/diwali/images/photo-02.webp",
-  "coverImage": "/blogs/diwali/images/photo-02.webp",
-  "coverImageAlt": "Celebrating the Festival of Lights — photo 2",
+  "thumbnail": "/blogs/diwali/images/selected-01.webp",
+  "coverImage": "/blogs/diwali/images/selected-01.webp",
+  "coverImageAlt": "Diwali celebration at UIL",
   "summary": "Diwali, the festival of lights, is a celebration of positivity, prosperity, and new beginnings. At United Infracore Limited, it holds a special place in our organisational culture, bringing employees together to celebrate the spirit of unity, gratitude, and shared happiness.",
   "lead": "Diwali, the festival of lights, is a celebration of positivity, prosperity, and new beginnings. At United Infracore Limited, it holds a special place in our organisational culture, bringing employees together to celebrate the spirit of unity, gratitude, and shared happiness.",
   "supportingImages": [
     {
-      "src": "/blogs/diwali/images/photo-01.webp",
-      "alt": "Celebrating the Festival of Lights — photo 1"
+      "src": "/blogs/diwali/images/selected-02.webp",
+      "alt": "Diwali celebration at UIL"
     },
     {
-      "src": "/blogs/diwali/images/photo-13.webp",
-      "alt": "Celebrating the Festival of Lights — photo 13"
+      "src": "/blogs/diwali/images/selected-03.webp",
+      "alt": "Diwali celebration at UIL"
     },
     {
-      "src": "/blogs/diwali/images/photo-24.webp",
-      "alt": "Celebrating the Festival of Lights — photo 24"
-    },
-    {
-      "src": "/blogs/diwali/images/photo-35.webp",
-      "alt": "Celebrating the Festival of Lights — photo 35"
-    },
-    {
-      "src": "/blogs/diwali/images/photo-46.webp",
-      "alt": "Celebrating the Festival of Lights — photo 46"
-    }
-  ],
-  "videos": [
-    {
-      "src": "/blogs/diwali/videos/video-06.mp4",
-      "title": "Celebrating the Festival of Lights — video 6"
-    },
-    {
-      "src": "/blogs/diwali/videos/video-14.mp4",
-      "title": "Celebrating the Festival of Lights — video 14"
+      "src": "/blogs/diwali/images/selected-04.webp",
+      "alt": "Diwali celebration at UIL"
     }
   ],
   "sections": [
     {
       "heading": "Lighting Up Our Workplace",
+      "extraImages": [{"src": "/blogs/diwali/images/extra-1-39-52.webp", "alt": "Lighting Up Our Workplace at UIL"}, {"src": "/blogs/diwali/images/extra-1-41-19.webp", "alt": "Lighting Up Our Workplace at UIL"}, {"src": "/blogs/diwali/images/extra-1-42-27.webp", "alt": "Lighting Up Our Workplace at UIL"}],
       "paragraphs": [
         "The festive spirit comes alive as our workplace transforms with traditional diyas, vibrant rangolis, and beautiful decorations. The warm glow of lights and the enthusiasm of our employees create an atmosphere of joy, reflecting the richness of our cultural traditions.",
         "Adding to the celebrations, festive gifts, sweets, and crackers are distributed among employees as a gesture of appreciation and goodwill."
@@ -132,39 +115,17 @@ export const blogs: BlogArticle[] = [
   },
   "thumbnail": "/blogs/durga-puja/images/photo-02.webp",
   "coverImage": "/blogs/durga-puja/images/photo-02.webp",
-  "coverImageAlt": "Celebrating Durga Puja — photo 2",
+  "coverImageAlt": "UIL team in festive attire",
   "summary": "At United Infracore Limited, cultural celebrations are an integral part of our workplace culture. Durga Puja, a festival that symbolises strength, positivity, and the triumph of good over evil, is celebrated with great enthusiasm, bringing our employees together in a vibrant and joyful atmosphere.",
   "lead": "At United Infracore Limited, cultural celebrations are an integral part of our workplace culture. Durga Puja, a festival that symbolises strength, positivity, and the triumph of good over evil, is celebrated with great enthusiasm, bringing our employees together in a vibrant and joyful atmosphere.",
   "supportingImages": [
     {
-      "src": "/blogs/durga-puja/images/photo-01.webp",
-      "alt": "Celebrating Durga Puja — photo 1"
-    },
-    {
-      "src": "/blogs/durga-puja/images/photo-03.webp",
-      "alt": "Celebrating Durga Puja — photo 3"
-    },
-    {
       "src": "/blogs/durga-puja/images/photo-04.webp",
-      "alt": "Celebrating Durga Puja — photo 4"
+      "alt": "Employees gathered in the office during Durga Puja"
     },
     {
-      "src": "/blogs/durga-puja/images/photo-06.webp",
-      "alt": "Celebrating Durga Puja — photo 6"
-    },
-    {
-      "src": "/blogs/durga-puja/images/photo-07.webp",
-      "alt": "Celebrating Durga Puja — photo 7"
-    }
-  ],
-  "videos": [
-    {
-      "src": "/blogs/durga-puja/videos/video-02.mp4",
-      "title": "Celebrating Durga Puja — video 2"
-    },
-    {
-      "src": "/blogs/durga-puja/videos/video-12.mp4",
-      "title": "Celebrating Durga Puja — video 12"
+      "src": "/blogs/durga-puja/images/photo-05.webp",
+      "alt": "Colleagues celebrating Durga Puja together"
     }
   ],
   "sections": [
@@ -211,36 +172,19 @@ export const blogs: BlogArticle[] = [
   },
   "thumbnail": "/blogs/fun-saturday/images/photo-02.webp",
   "coverImage": "/blogs/fun-saturday/images/photo-02.webp",
-  "coverImageAlt": "Fun Saturday — photo 2",
+  "coverImageAlt": "Employees gathered for Fun Saturday",
   "summary": "At United Infracore Limited, we believe that a positive and engaging work environment is essential to building stronger teams. Our Fun Saturday initiative is designed to bring employees together, encourage meaningful interactions, and create a workplace culture that values collaboration, connection, and well-being.",
   "lead": "At United Infracore Limited, we believe that a positive and engaging work environment is essential to building stronger teams. Our Fun Saturday initiative is designed to bring employees together, encourage meaningful interactions, and create a workplace culture that values collaboration, connection, and well-being.",
   "supportingImages": [
     {
-      "src": "/blogs/fun-saturday/images/photo-01.webp",
-      "alt": "Fun Saturday — photo 1"
-    },
-    {
-      "src": "/blogs/fun-saturday/images/photo-03.webp",
-      "alt": "Fun Saturday — photo 3"
-    },
-    {
-      "src": "/blogs/fun-saturday/images/photo-04.webp",
-      "alt": "Fun Saturday — photo 4"
-    },
-    {
-      "src": "/blogs/fun-saturday/images/photo-05.webp",
-      "alt": "Fun Saturday — photo 5"
-    }
-  ],
-  "videos": [
-    {
-      "src": "/blogs/fun-saturday/videos/video-01.mp4",
-      "title": "Fun Saturday — video 1"
+      "src": "/blogs/fun-saturday/images/selected-01.webp",
+      "alt": "Fun Saturday activities at UIL"
     }
   ],
   "sections": [
     {
       "heading": "Taking a Break from the Everyday Routine",
+      "extraImages": [{"src": "/blogs/fun-saturday/images/extra-1-45-00.webp", "alt": "Taking a Break from the Everyday Routine at UIL"}],
       "paragraphs": [
         "Organised every alternate Saturday, this two-hour employee engagement initiative offers a refreshing break from regular work responsibilities. Employees from different departments come together to participate in exciting games, interactive activities, and friendly competitions, creating an atmosphere of enthusiasm and shared enjoyment.",
         "The sessions conclude with gift distribution to the winners and evening refreshments for all employees, adding to the spirit of celebration."

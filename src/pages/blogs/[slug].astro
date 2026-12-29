@@ -18,13 +18,6 @@ interface Props {
 
 const { blog } = Astro.props;
 
-const fullGalleryLinks: Record<string, string> = {
-  "diwali": "https://drive.google.com/drive/folders/1GyZkYamI449TeEafSoBhyoU1PoAZmSX_",
-  "durga-puja": "https://drive.google.com/drive/folders/1yghpKvosxJvJkl6iUldtiX_IU_C6ZHan",
-  "fun-saturday": "https://drive.google.com/drive/folders/1cui2-3pZXwbI_HwNmLIGbeTo4QeZYROS"
-};
-
-
 // Other blogs for related/next reading
 const relatedBlogs = blogs.filter((b) => b.slug !== blog.slug);
 const nextBlog = relatedBlogs[0] || blog;
@@ -90,6 +83,8 @@ const breadcrumbSchema = {
     }
   ]
 };
+const photoRatios: Record<string, number> = {"/blogs/durga-puja/images/photo-02.webp": 1.778642936596218, "/blogs/durga-puja/images/photo-04.webp": 1.778642936596218, "/blogs/durga-puja/images/photo-05.webp": 1.7777777777777777, "/blogs/fun-saturday/images/photo-02.webp": 1.778642936596218, "/blogs/diwali/images/selected-01.webp": 1.778642936596218, "/blogs/diwali/images/selected-02.webp": 0.5622263914946842, "/blogs/diwali/images/selected-03.webp": 0.5622263914946842, "/blogs/diwali/images/selected-04.webp": 0.5622263914946842, "/blogs/fun-saturday/images/selected-01.webp": 0.5622263914946842, "/blogs/diwali/images/extra-1-39-52.webp": 0.5622263914946842, "/blogs/diwali/images/extra-1-41-19.webp": 0.5622263914946842, "/blogs/diwali/images/extra-1-42-27.webp": 0.5622263914946842, "/blogs/fun-saturday/images/extra-1-45-00.webp": 0.7525};
+
 ---
 
 <Layout
@@ -268,12 +263,21 @@ const breadcrumbSchema = {
                 <h2 class="content-heading">{sec.heading}</h2>
               )}
 
-              {sec.paragraphs.map((p) => (
-                <p class="content-paragraph">{p}</p>
-              ))}
+              <div class="section-text">
+                {sec.paragraphs.map((p) => (<p class="content-paragraph">{p}</p>))}
+              </div>
 
-              {/* Supporting Image 1: placed after opening section */}
-              {idx === 0 && blog.supportingImages && blog.supportingImages[0] && (
+              {sec.extraImages?.length ? (
+                <div class="section-photo-row" style={`--photo-ratio-sum: ${[...sec.extraImages, ...(idx === 0 ? blog.supportingImages.slice(0, 1) : [])].reduce((sum, img) => sum + (photoRatios[img.src] || 1), 0)}; --photo-gaps: ${12 * (sec.extraImages.length + (idx === 0 ? blog.supportingImages.slice(0, 1).length : 0) - 1)}px`}>
+                  {[...sec.extraImages, ...(idx === 0 ? blog.supportingImages.slice(0, 1) : [])].map((img) => (
+                    <figure class="section-row-photo" style={`--photo-ratio: ${photoRatios[img.src] || 1}`}>
+                      <img src={img.src} alt={img.alt} loading="lazy" />
+                      {img.caption && <figcaption class="supporting-caption">{img.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              ) : (
+              idx === 0 && blog.supportingImages && blog.supportingImages[0] && (
                 <figure class="article-inline-figure">
                   <div class="inline-img-frame">
                     <img
@@ -289,6 +293,7 @@ const breadcrumbSchema = {
                     </figcaption>
                   )}
                 </figure>
+              )
               )}
 
               {sec.quote && (
@@ -347,38 +352,6 @@ const breadcrumbSchema = {
             </div>
           ))}
 
-          {blog.videos && blog.videos.length > 0 && (
-            <section class="blog-video-section">
-              <h2 class="content-heading">Video Gallery</h2>
-              <div class="blog-video-grid">
-                {blog.videos.map((video) => (
-                  <figure><video
-  controls
-  playsinline
-  preload="none"
-  poster={video.src.replace(/\.mp4$/, '.webp')}
-  aria-label={video.title}
->
-                    <source src={video.src} type="video/mp4" />
-                  </video><figcaption class="supporting-caption">{video.title}</figcaption></figure>
-                ))}
-              </div>
-            </section>
-          )}
-
-          
-          {fullGalleryLinks[blog.slug] && (
-            <div style="margin: 32px 0;">
-              <a
-                href={fullGalleryLinks[blog.slug]}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-navy"
-              >
-                View Full Event Gallery →
-              </a>
-            </div>
-          )}
 
           <!-- TAGS & TOPICS ROW -->
           <div class="article-tags-row">
@@ -1139,66 +1112,64 @@ const breadcrumbSchema = {
       align-items: flex-start;
     }
   }
-  .blog-video-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-  .blog-video-grid figure { margin: 0; min-width: 0; border: 1px solid #E2E8F0; }
-  .blog-video-grid video { width: 100%; aspect-ratio: 16/9; background: #0B1220; display: block; }
   .article-body-col { min-width: 0; }
-  @media (max-width: 640px) { .blog-video-grid { grid-template-columns: 1fr; } }
-  /* Prevent image cropping throughout blog articles */
+  /* Consistent photo frames; preserve portrait photographs without cropping. */
+  .article-layout-grid { grid-template-columns: 280px minmax(0, 1fr); }
+  .article-body-col { width: 100%; min-width: 0; }
+  .figure-frame, .inline-img-frame { aspect-ratio: 16 / 9; background: #F1F5F9; }
+  .supporting-grid-img-wrap { display: block; width: 100%; aspect-ratio: 4 / 3; background: #F1F5F9; }
+  .featured-full-img, .inline-article-img, .supporting-grid-img { display: block; width: 100%; height: 100%; object-fit: contain; transition: none; }
+  .article-inline-figure:hover .inline-article-img, .supporting-grid-figure:hover .supporting-grid-img { transform: none; }
+  .article-supporting-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+  .supporting-grid-figure:only-child { grid-column: 1 / -1; max-width: 100%; }
+  @media (max-width: 991px) { .article-layout-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .article-supporting-grid { grid-template-columns: minmax(0, 1fr); } }
+  /* Preserve complete photographs, including portrait images. */
+  .figure-frame, .inline-img-frame, .supporting-grid-img-wrap { aspect-ratio: auto; height: auto; background: #F8FAFC; }
+  .featured-full-img, .inline-article-img, .supporting-grid-img { width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+  .article-supporting-grid { align-items: start; }
 
-.figure-frame,
-.inline-img-frame,
-.supporting-grid-img-wrap {
-  aspect-ratio: auto;
-  height: auto;
-  background: #FFFFFF;
-  overflow: hidden;
-}
+.figure-frame,.inline-img-frame,.supporting-grid-img-wrap { display:block; width:fit-content; max-width:100%; height:auto; aspect-ratio:auto; margin:0 auto; background:transparent; border:0; box-shadow:none; }
+.featured-full-img,.inline-article-img,.supporting-grid-img { display:block; width:auto; height:auto; max-width:100%; object-fit:contain; margin:0 auto; }
+.featured-full-img { max-height:380px; }
+.inline-article-img,.supporting-grid-img { max-height:280px; }
+.article-inline-figure,.supporting-grid-figure { width:fit-content; max-width:100%; margin:24px auto; background:transparent; border:0; }
+.article-supporting-grid,.section-extra-photos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; }
+.article-supporting-grid .supporting-grid-figure { margin:0; }
+.section-extra-photos { margin:20px 0; }
+.section-extra-photos img { display:block; width:auto; height:auto; max-width:100%; max-height:250px; object-fit:contain; }
+.section-with-photo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0, 230px); gap:20px; align-items:center; }
+.section-with-photo .section-extra-photos { margin:0; }
+@media(max-width:640px) { .section-with-photo { grid-template-columns:minmax(0,1fr); } .featured-full-img { max-height:260px; } .inline-article-img,.supporting-grid-img,.section-extra-photos img { max-height:220px; } }
 
-/* Display complete images at their original aspect ratio */
-
-.featured-full-img,
-.inline-article-img,
-.supporting-grid-img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: center;
-  transition: none;
-}
-
-/* Disable hover zoom to prevent text cropping */
-
-.article-inline-figure:hover .inline-article-img,
-.supporting-grid-figure:hover .supporting-grid-img {
-  transform: none;
-}
-
-/* Prevent gallery overflow */
-
-.article-supporting-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-}
-
-.supporting-grid-img-wrap {
-  display: block;
-  width: 100%;
-}
-
-/* Display complete video previews */
-
-.blog-video-grid video {
-  object-fit: contain;
-}
-
-/* Mobile responsiveness */
-
-@media (max-width: 640px) {
-  .article-supporting-grid {
-    grid-template-columns: 1fr;
+  /* One horizontal row, equal photo heights, no cropping. */
+  .section-photo-row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 24px 0 32px;
+    width: 100%;
   }
-}
+  .section-row-photo {
+    flex: 0 0 auto;
+    width: min(calc((100% - var(--photo-gaps)) / var(--photo-ratio-sum) * var(--photo-ratio)), calc(440px * var(--photo-ratio)));
+    min-width: 0;
+    margin: 0;
+  }
+  .section-row-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  @media (max-width: 640px) {
+    .section-photo-row { justify-content: flex-start; overflow-x: auto; }
+    .section-row-photo { flex: 0 0 auto; width: auto; }
+    .section-row-photo img { height: 300px; width: auto; max-width: none; }
+  }
 </style>
